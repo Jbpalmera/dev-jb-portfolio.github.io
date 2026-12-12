@@ -1,1258 +1,463 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dev JB | Full Stack Developer & TESDA Certified Trainer</title>
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://dev-jb-portfolio.github.io/">
-    <meta property="og:title" content="JB Palmera Oyanib — Full Stack Developer & Certified AI Trainer">
-    <meta property="og:description" content="Portfolio of JB Palmera Oyanib — Full Stack Web Developer, TESDA Certified Trainer & Assessor, and Generative AI Trainer.">
-    <meta property="og:image" content="https://drive.google.com/thumbnail?id=1ctUsccf8C8lpO6T9L36tQ3xKJQQmJhX5&sz=w1200-h630">
-    <meta property="twitter:card" content="summary_large_image">
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-    <style>
-    /* ── ROOT ── */
-    :root{
-        --bg:#06060a;
-        --bg2:#0c0c12;
-        --card:rgba(255,255,255,0.026);
-        --card-h:rgba(255,255,255,0.044);
-        --border:rgba(255,255,255,0.058);
-        --border-h:rgba(91,133,255,0.38);
-        --text:#f0f0f5;
-        --text2:#9292b0;
-        --muted:#4a4a62;
-        --accent:#5b85ff;
-        --accent2:#a478ff;
-        --ag:rgba(91,133,255,0.11);
-        --ab:rgba(91,133,255,0.18);
-        --grad:linear-gradient(135deg,#5b85ff,#a478ff);
-        --grad-t:linear-gradient(135deg,#5b85ff 0%,#c084fc 100%);
-        --nav-h:72px;
-        --ease:cubic-bezier(0.23,1,0.32,1);
-    }
-    *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
-    html{scroll-behavior:smooth;}
-    body{
-        background:var(--bg);color:var(--text);
-        font-family:'Space Grotesk',sans-serif;
-        line-height:1.7;overflow-x:hidden;
-        -webkit-font-smoothing:antialiased;
-        cursor:none;
-    }
-    body.loading{overflow:hidden;}
-    @media(max-width:768px){body{cursor:auto;}}
-
-    /* ── PRELOADER ── */
-    #preloader{
-        position:fixed;inset:0;background:var(--bg);
-        z-index:99999;display:flex;align-items:center;
-        justify-content:center;flex-direction:column;
-        transition:transform 0.9s cubic-bezier(0.76,0,0.24,1);
-    }
-    #preloader.exit{transform:translateY(-100%);}
-    .pl-logo{
-        font-family:'Syne',sans-serif;font-size:2.4rem;font-weight:800;
-        background:var(--grad-t);-webkit-background-clip:text;
-        -webkit-text-fill-color:transparent;background-clip:text;
-        letter-spacing:-1.5px;opacity:0;transform:translateY(18px);
-        animation:plUp 0.7s var(--ease) 0.2s forwards;
-    }
-    .pl-tagline{
-        font-family:'JetBrains Mono',monospace;font-size:0.68rem;
-        color:var(--muted);letter-spacing:3px;text-transform:uppercase;
-        margin-top:8px;opacity:0;animation:plUp 0.5s ease 0.5s forwards;
-    }
-    .pl-track{
-        width:220px;height:1px;background:var(--border);
-        margin:28px auto 14px;border-radius:100px;overflow:hidden;
-    }
-    .pl-fill{
-        height:100%;background:var(--grad);
-        border-radius:100px;width:0%;transition:width 0.08s linear;
-    }
-    .pl-pct{
-        font-family:'JetBrains Mono',monospace;font-size:0.7rem;
-        color:var(--muted);letter-spacing:3px;
-        opacity:0;animation:plUp 0.5s ease 0.5s forwards;
-    }
-    @keyframes plUp{to{opacity:1;transform:translateY(0);}}
-
-    /* ── CURSOR ── */
-    .c-dot{
-        position:fixed;width:5px;height:5px;background:var(--accent);
-        border-radius:50%;pointer-events:none;z-index:99998;
-        transform:translate(-50%,-50%);
-    }
-    .c-ring{
-        position:fixed;width:38px;height:38px;
-        border:1.5px solid rgba(91,133,255,0.45);border-radius:50%;
-        pointer-events:none;z-index:99997;transform:translate(-50%,-50%);
-        transition:width 0.3s var(--ease),height 0.3s var(--ease),
-                   background 0.3s,border-color 0.3s;
-    }
-    .c-ring.hovered{width:64px;height:64px;background:rgba(91,133,255,0.07);border-color:var(--accent);}
-    .c-ring.clicked{transform:translate(-50%,-50%) scale(0.75)!important;}
-    @media(max-width:768px){.c-dot,.c-ring{display:none;}}
-
-    /* ── NAV ── */
-    nav{
-        position:fixed;top:0;left:0;width:100%;height:var(--nav-h);
-        padding:0 52px;display:flex;justify-content:space-between;
-        align-items:center;background:transparent;
-        border-bottom:1px solid transparent;z-index:1000;
-        transition:background 0.4s,backdrop-filter 0.4s,border-color 0.4s;
-    }
-    nav.scrolled{
-        background:rgba(6,6,10,0.88);
-        backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);
-        border-color:var(--border);
-    }
-    .logo{
-        font-family:'Syne',sans-serif;font-size:1.32rem;font-weight:800;
-        background:var(--grad-t);-webkit-background-clip:text;
-        -webkit-text-fill-color:transparent;background-clip:text;
-        letter-spacing:-0.5px;white-space:nowrap;
-    }
-    nav ul{display:flex;list-style:none;gap:3px;align-items:center;}
-    nav ul li a{
-        text-decoration:none;color:var(--text2);font-size:0.77rem;
-        font-weight:500;padding:6px 10px;border-radius:8px;
-        transition:all 0.2s;letter-spacing:0.3px;text-transform:uppercase;white-space:nowrap;
-    }
-    nav ul li a:hover{color:var(--text);}
-    nav ul li a.active{color:var(--accent);}
-    .nav-cta{background:var(--grad)!important;color:#06060a!important;
-        font-weight:700!important;border-radius:10px!important;padding:8px 16px!important;}
-    .nav-cta:hover{transform:translateY(-1px);box-shadow:0 4px 20px rgba(91,133,255,0.35);}
-    .nav-toggle{
-        display:none;flex-direction:column;gap:5px;cursor:pointer;
-        padding:6px;border:none;background:transparent;z-index:1001;
-    }
-    .nav-toggle span{display:block;width:22px;height:1.5px;background:var(--accent);border-radius:2px;transition:all 0.3s;}
-    @media(max-width:900px){
-        nav{padding:0 20px;}
-        .nav-toggle{display:flex;}
-        nav ul{
-            position:fixed;top:var(--nav-h);left:0;right:0;
-            flex-direction:column;gap:0;
-            background:rgba(6,6,10,0.97);backdrop-filter:blur(24px);
-            border-bottom:1px solid var(--border);
-            padding:16px 20px 24px;display:none;align-items:flex-start;
-        }
-        nav ul.open{display:flex;}
-        nav ul li{width:100%;}
-        nav ul li a{display:block;padding:12px 14px;font-size:0.9rem;border-radius:10px;}
-        .nav-cta{margin-top:8px;text-align:center;display:block;}
-    }
-
-    /* ── HERO ── */
-    header{
-        min-height:100vh;display:flex;justify-content:center;align-items:center;
-        text-align:center;position:relative;
-        padding:calc(var(--nav-h) + 24px) 20px 80px;overflow:hidden;
-    }
-    .hero-bg{
-        position:absolute;inset:0;
-        background:url("https://drive.google.com/thumbnail?id=1ctUsccf8C8lpO6T9L36tQ3xKJQQmJhX5&sz=w1920-h1080") center/cover;
-        z-index:0;will-change:transform;
-    }
-    .hero-bg::after{
-        content:'';position:absolute;inset:0;
-        background:linear-gradient(to bottom,rgba(6,6,10,0.80) 0%,rgba(6,6,10,0.52) 50%,rgba(6,6,10,1) 100%);
-    }
-    .hero-grid{
-        position:absolute;inset:0;
-        background-image:linear-gradient(rgba(91,133,255,0.028) 1px,transparent 1px),
-                         linear-gradient(90deg,rgba(91,133,255,0.028) 1px,transparent 1px);
-        background-size:72px 72px;z-index:1;
-    }
-    .orb{position:absolute;border-radius:50%;filter:blur(110px);pointer-events:none;z-index:1;}
-    .orb1{width:640px;height:640px;background:rgba(91,133,255,0.055);top:-220px;left:-160px;animation:orbF 12s ease-in-out infinite;}
-    .orb2{width:420px;height:420px;background:rgba(164,120,255,0.045);bottom:-120px;right:-100px;animation:orbF 12s ease-in-out infinite reverse;}
-    @keyframes orbF{0%,100%{transform:scale(1) translate(0,0);}50%{transform:scale(1.09) translate(22px,-32px);}}
-    .header-content{position:relative;z-index:2;max-width:860px;width:100%;}
-    .hero-badge{
-        display:inline-flex;align-items:center;gap:8px;
-        padding:7px 16px;border:1px solid var(--ab);border-radius:100px;
-        font-family:'JetBrains Mono',monospace;font-size:0.68rem;
-        color:var(--accent);margin-bottom:30px;background:var(--ag);
-        backdrop-filter:blur(10px);opacity:0;transform:translateY(-14px);
-        animation:fdD 0.7s var(--ease) 0.15s forwards;
-    }
-    .pulse-dot{
-        width:7px;height:7px;border-radius:50%;
-        background:#4ade80;box-shadow:0 0 10px #4ade80;
-        animation:pd 2s infinite;
-    }
-    @keyframes pd{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.4;transform:scale(0.8);}}
-    .hero-title{
-        font-family:'Syne',sans-serif;
-        font-size:clamp(2.4rem,7vw,5.4rem);font-weight:800;
-        line-height:1.03;margin-bottom:18px;letter-spacing:-2.5px;
-        opacity:0;transform:translateY(30px);
-        animation:fdU 0.85s var(--ease) 0.35s forwards;
-    }
-    .hero-name{
-        background:var(--grad-t);-webkit-background-clip:text;
-        -webkit-text-fill-color:transparent;background-clip:text;display:block;
-    }
-    .tw-wrap{
-        font-family:'JetBrains Mono',monospace;
-        font-size:clamp(0.78rem,1.8vw,1rem);color:var(--accent);
-        margin-bottom:20px;min-height:2em;
-        opacity:0;animation:fdU 0.8s var(--ease) 0.55s forwards;
-    }
-    #tw{display:inline-block;border-right:2px solid var(--accent);padding-right:2px;animation:blink 0.8s step-end infinite;}
-    @keyframes blink{from,to{border-color:transparent;}50%{border-color:var(--accent);}}
-    .hero-desc{
-        font-size:clamp(0.9rem,1.8vw,1.01rem);color:var(--text2);
-        max-width:540px;margin:0 auto 38px;line-height:1.82;
-        opacity:0;animation:fdU 0.8s var(--ease) 0.68s forwards;
-    }
-    .hero-btns{
-        display:flex;gap:12px;justify-content:center;flex-wrap:wrap;
-        opacity:0;animation:fdU 0.8s var(--ease) 0.82s forwards;
-    }
-    .hero-stats{
-        display:flex;gap:clamp(28px,5vw,68px);justify-content:center;
-        flex-wrap:wrap;margin-top:62px;padding-top:40px;
-        border-top:1px solid var(--border);
-        opacity:0;animation:fdU 0.8s var(--ease) 1s forwards;
-    }
-    .stat{text-align:center;}
-    .stat-num{
-        font-family:'Syne',sans-serif;
-        font-size:clamp(1.8rem,3.5vw,2.5rem);font-weight:800;
-        background:var(--grad-t);-webkit-background-clip:text;
-        -webkit-text-fill-color:transparent;background-clip:text;
-        line-height:1;display:block;
-    }
-    .stat-label{font-size:0.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-top:6px;}
-    .scroll-hint{
-        position:absolute;bottom:32px;left:50%;transform:translateX(-50%);
-        z-index:2;display:flex;flex-direction:column;align-items:center;
-        gap:8px;color:var(--muted);font-size:0.61rem;letter-spacing:3px;text-transform:uppercase;
-        opacity:0;animation:fdU 1s ease 1.4s forwards;
-    }
-    .scroll-ln{
-        width:1px;height:48px;
-        background:linear-gradient(to bottom,var(--accent),transparent);
-        animation:sdrop 2s ease infinite;
-    }
-    @keyframes sdrop{
-        0%{transform:scaleY(0);transform-origin:top;}
-        50%{transform:scaleY(1);transform-origin:top;}
-        51%{transform:scaleY(1);transform-origin:bottom;}
-        100%{transform:scaleY(0);transform-origin:bottom;}
-    }
-    @keyframes fdU{from{opacity:0;transform:translateY(26px);}to{opacity:1;transform:translateY(0);}}
-    @keyframes fdD{from{opacity:0;transform:translateY(-14px);}to{opacity:1;transform:translateY(0);}}
-    @media(max-width:480px){
-        .hero-btns{flex-direction:column;align-items:center;}
-        .scroll-hint{display:none;}
-    }
-
-    /* ── BUTTONS ── */
-    .btn-primary{
-        padding:13px 28px;background:var(--grad);color:#06060a;font-weight:700;
-        border-radius:12px;text-decoration:none;font-size:0.88rem;
-        transition:transform 0.3s var(--ease),box-shadow 0.3s;
-        display:inline-flex;align-items:center;gap:8px;
-        position:relative;overflow:hidden;
-    }
-    .btn-primary::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,0);transition:background 0.3s;}
-    .btn-primary:hover{transform:translateY(-3px);box-shadow:0 10px 32px rgba(91,133,255,0.40);}
-    .btn-primary:hover::after{background:rgba(255,255,255,0.10);}
-    .btn-outline{
-        padding:13px 28px;background:transparent;color:var(--text);font-weight:600;
-        border-radius:12px;text-decoration:none;font-size:0.88rem;
-        border:1px solid var(--border);
-        transition:all 0.3s var(--ease);
-        display:inline-flex;align-items:center;gap:8px;
-    }
-    .btn-outline:hover{background:var(--card-h);border-color:var(--border-h);transform:translateY(-3px);}
-    @media(max-width:480px){
-        .btn-primary,.btn-outline{width:100%;max-width:280px;justify-content:center;}
-    }
-
-    /* ── DIVIDER ── */
-    .divider{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);max-width:1200px;margin:0 auto;}
-
-    /* ── SECTIONS ── */
-    section{padding:96px 20px;max-width:1200px;margin:auto;position:relative;}
-    .sec-tag{
-        display:inline-block;font-family:'JetBrains Mono',monospace;
-        font-size:0.65rem;color:var(--accent);letter-spacing:3px;
-        text-transform:uppercase;margin-bottom:12px;
-        padding:4px 12px;border:1px solid var(--ab);border-radius:4px;background:var(--ag);
-    }
-    h2.sec-title{
-        font-family:'Syne',sans-serif;font-size:clamp(1.9rem,4.5vw,3rem);
-        font-weight:800;margin-bottom:14px;letter-spacing:-1.5px;line-height:1.08;
-    }
-    h2.sec-title span{background:var(--grad-t);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
-    .sec-sub{color:var(--text2);max-width:540px;margin-bottom:52px;font-size:0.95rem;line-height:1.82;}
-
-    /* ── ABOUT ── */
-    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
-    @media(max-width:860px){.about-grid{grid-template-columns:1fr;gap:36px;}}
-    .about-text p{color:var(--text2);margin-bottom:16px;font-size:0.96rem;line-height:1.85;}
-    .about-text p strong{color:var(--text);font-weight:600;}
-    .about-text p em{color:var(--accent);font-style:normal;font-weight:600;}
-    .about-cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
-    .about-card{
-        background:var(--card);border:1px solid var(--border);
-        border-radius:18px;padding:22px;transition:all 0.4s var(--ease);
-        position:relative;overflow:hidden;
-    }
-    .about-card::after{content:'';position:absolute;inset:0;background:var(--ag);opacity:0;transition:opacity 0.3s;}
-    .about-card:hover{border-color:var(--border-h);transform:translateY(-5px);}
-    .about-card:hover::after{opacity:1;}
-    .about-card-icon{font-size:1.4rem;margin-bottom:10px;}
-    .about-card-num{font-family:'Syne',sans-serif;font-size:1.9rem;font-weight:800;color:var(--accent);line-height:1;}
-    .about-card-label{font-size:0.73rem;color:var(--muted);margin-top:4px;}
-
-    /* ── SKILLS ── */
-    .frow{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:36px;}
-    .fb{
-        padding:7px 16px;background:transparent;color:var(--muted);
-        border:1px solid var(--border);border-radius:100px;cursor:pointer;
-        font-size:0.77rem;font-weight:500;transition:all 0.22s;
-        font-family:'Space Grotesk',sans-serif;
-    }
-    .fb:hover{border-color:var(--ab);color:var(--accent);}
-    .fb.active{background:var(--grad);color:#06060a;border-color:transparent;font-weight:700;}
-    .skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px;}
-    @media(max-width:480px){.skills-grid{grid-template-columns:repeat(3,1fr);}}
-    .skill{
-        background:var(--card);border:1px solid var(--border);
-        border-radius:14px;padding:18px 10px;
-        display:flex;flex-direction:column;align-items:center;gap:9px;
-        transition:all 0.35s var(--ease);position:relative;overflow:hidden;
-    }
-    .skill::before{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--grad);transform:scaleX(0);transition:transform 0.35s var(--ease);}
-    .skill:hover{transform:translateY(-5px);border-color:var(--border-h);box-shadow:0 10px 32px rgba(91,133,255,0.1);}
-    .skill:hover::before{transform:scaleX(1);}
-    .skill img{width:36px;height:36px;object-fit:contain;transition:transform 0.35s;}
-    .skill:hover img{transform:scale(1.12);}
-    .skill p{font-size:0.63rem;font-weight:600;color:var(--text2);text-align:center;}
-    .skill-level{width:100%;background:rgba(91,133,255,0.08);border-radius:100px;height:3px;overflow:hidden;}
-    .skill-bar{height:3px;background:var(--grad);width:0;border-radius:100px;transition:width 1.4s cubic-bezier(0.34,1.56,0.64,1);}
-
-    /* ── PROJECTS ── */
-    .proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px;}
-    @media(max-width:680px){.proj-grid{grid-template-columns:1fr;}}
-    .project-card{
-        background:var(--card);border:1px solid var(--border);border-radius:22px;
-        overflow:hidden;transition:border-color 0.4s var(--ease),box-shadow 0.4s;
-        display:flex;flex-direction:column;position:relative;
-    }
-    .project-card:hover{border-color:var(--border-h);box-shadow:0 20px 52px rgba(91,133,255,0.1);}
-    .proj-img{height:190px;overflow:hidden;position:relative;}
-    .proj-img img{width:100%;height:100%;object-fit:cover;transition:transform 0.6s ease;}
-    .project-card:hover .proj-img img{transform:scale(1.07);}
-    .proj-img-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(6,6,10,0.9) 0%,transparent 60%);}
-    .proj-status{position:absolute;top:12px;right:12px;padding:4px 10px;border-radius:100px;font-size:0.63rem;font-weight:700;z-index:10;letter-spacing:0.3px;}
-    .status-live{background:linear-gradient(135deg,#22c55e,#16a34a);color:#fff;}
-    .status-development{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;}
-    .status-completed{background:linear-gradient(135deg,#5b85ff,#a478ff);color:#fff;}
-    .proj-link-badge{
-        position:absolute;top:12px;left:12px;padding:4px 10px;border-radius:100px;
-        font-size:0.62rem;font-weight:700;z-index:10;
-        background:rgba(6,6,10,0.78);border:1px solid var(--border);color:var(--accent);
-        display:flex;align-items:center;gap:5px;backdrop-filter:blur(8px);transition:all 0.3s;
-    }
-    .project-card:hover .proj-link-badge{background:var(--accent);color:#06060a;}
-    .proj-ov{
-        position:absolute;inset:0;background:rgba(91,133,255,0.08);
-        display:flex;align-items:center;justify-content:center;
-        opacity:0;transition:opacity 0.3s;z-index:5;
-    }
-    .project-card:hover .proj-ov{opacity:1;}
-    .proj-visit{
-        padding:11px 26px;background:var(--grad);color:#06060a;font-weight:700;
-        border-radius:12px;font-size:0.84rem;display:flex;align-items:center;gap:8px;
-        box-shadow:0 8px 24px rgba(91,133,255,0.35);
-        transform:translateY(10px);transition:transform 0.35s var(--ease);
-    }
-    .project-card:hover .proj-visit{transform:translateY(0);}
-    .proj-body{padding:20px;flex:1;display:flex;flex-direction:column;}
-    .proj-title{font-family:'Syne',sans-serif;font-size:1.06rem;font-weight:700;color:var(--text);margin-bottom:9px;letter-spacing:-0.3px;}
-    .proj-desc{color:var(--text2);font-size:0.83rem;margin-bottom:14px;line-height:1.72;flex:1;}
-    .proj-tech{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px;}
-    .tech-tag{padding:3px 9px;background:var(--ag);color:var(--accent);border-radius:100px;font-size:0.63rem;font-weight:600;border:1px solid var(--ab);font-family:'JetBrains Mono',monospace;}
-    .proj-feat{margin-bottom:14px;}
-    .proj-feat-item{display:flex;align-items:center;gap:7px;font-size:0.79rem;color:var(--text2);margin-bottom:5px;}
-    .proj-feat-item i{color:var(--accent);font-size:0.62rem;}
-    .proj-quote{
-        background:rgba(91,133,255,0.04);border:1px solid var(--ab);
-        border-radius:11px;padding:14px;font-style:italic;font-size:0.79rem;
-        color:var(--text2);position:relative;margin-top:auto;
-    }
-    .proj-quote::before{content:'"';font-size:2rem;color:var(--accent);opacity:0.18;position:absolute;top:-8px;left:10px;line-height:1;}
-    .client-name{display:block;margin-top:7px;color:var(--accent);font-weight:600;font-style:normal;font-size:0.74rem;}
-
-    /* ── AWARDS ── */
-    .awards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(286px,1fr));gap:18px;}
-    @media(max-width:580px){.awards-grid{grid-template-columns:1fr;}}
-    .award-card{
-        background:var(--card);border:1px solid var(--border);
-        border-radius:20px;padding:24px;
-        display:flex;flex-direction:column;
-        transition:all 0.4s var(--ease);position:relative;overflow:hidden;
-    }
-    .award-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:var(--grad);}
-    .award-card:hover{transform:translateY(-5px);border-color:var(--border-h);box-shadow:0 14px 40px rgba(91,133,255,0.09);}
-    .award-icon{width:46px;height:46px;background:var(--ag);border:1px solid var(--ab);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:var(--accent);margin-bottom:14px;}
-    .award-title{font-family:'Syne',sans-serif;font-size:0.94rem;font-weight:700;color:var(--text);margin-bottom:6px;line-height:1.3;}
-    .award-issuer{color:var(--accent);font-size:0.79rem;font-weight:600;margin-bottom:9px;}
-    .award-desc{color:var(--text2);font-size:0.82rem;line-height:1.65;margin-bottom:14px;flex:1;}
-    .award-date{color:var(--muted);font-size:0.72rem;font-family:'JetBrains Mono',monospace;margin-top:auto;}
-    .badge{position:absolute;top:14px;right:14px;padding:3px 9px;border-radius:100px;font-size:0.61rem;font-weight:700;letter-spacing:0.4px;}
-    .badge-award{background:linear-gradient(90deg,#f59e0b,#f97316);color:#fff;}
-    .badge-cert{background:linear-gradient(90deg,#10b981,#059669);color:#fff;}
-
-    /* ── TIMELINE ── */
-    .timeline{position:relative;max-width:860px;margin:0 auto;padding-left:56px;}
-    .timeline::before{
-        content:'';position:absolute;left:18px;top:0;width:2px;height:100%;
-        background:linear-gradient(to bottom,var(--accent),var(--accent2),transparent);
-        border-radius:4px;transform:scaleY(0);transform-origin:top;
-        transition:transform 1.6s cubic-bezier(0.34,1.1,0.64,1);
-    }
-    .timeline.drawn::before{transform:scaleY(1);}
-    @media(max-width:580px){.timeline{padding-left:42px;}.timeline::before{left:13px;}}
-    .tl-item{margin-bottom:36px;position:relative;}
-    .tl-icon{
-        position:absolute;width:38px;height:38px;background:var(--grad);
-        border-radius:10px;display:flex;align-items:center;justify-content:center;
-        color:#06060a;font-size:0.85rem;left:-56px;top:20px;
-        box-shadow:0 4px 16px rgba(91,133,255,0.32);
-    }
-    @media(max-width:580px){.tl-icon{width:31px;height:31px;font-size:0.76rem;left:-42px;top:16px;border-radius:8px;}}
-    .tl-body{
-        background:var(--card);border:1px solid var(--border);
-        border-radius:20px;padding:24px 26px;transition:all 0.3s;
-    }
-    .tl-body:hover{border-color:var(--border-h);box-shadow:0 8px 28px rgba(91,133,255,0.07);}
-    @media(max-width:480px){.tl-body{padding:17px;}}
-    .tl-date{font-family:'JetBrains Mono',monospace;font-size:0.73rem;color:var(--accent);font-weight:600;margin-bottom:6px;}
-    .tl-title{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:4px;}
-    .tl-company{color:var(--accent);font-weight:600;font-size:0.88rem;display:block;margin-bottom:9px;}
-    .tl-desc{color:var(--text2);font-size:0.85rem;line-height:1.72;margin-bottom:14px;}
-    .tl-sec h4{font-size:0.73rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:8px;}
-    .tl-sec ul{list-style:none;padding:0;}
-    .tl-sec li{color:var(--text2);font-size:0.81rem;margin-bottom:5px;padding-left:16px;position:relative;line-height:1.55;}
-    .tl-sec li::before{content:'▹';color:var(--accent);position:absolute;left:0;}
-    .tl-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;}
-
-    /* ── CONTACT ── */
-    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start;}
-    @media(max-width:860px){.contact-grid{grid-template-columns:1fr;gap:28px;}}
-    .contact-items{display:flex;flex-direction:column;gap:13px;}
-    .contact-item{
-        display:flex;align-items:flex-start;gap:14px;padding:18px;
-        background:var(--card);border:1px solid var(--border);border-radius:14px;
-        transition:all 0.3s var(--ease);
-    }
-    .contact-item:hover{border-color:var(--border-h);transform:translateX(5px);background:var(--card-h);}
-    @media(max-width:420px){.contact-item{flex-direction:column;gap:10px;}}
-    .ci-icon{width:46px;height:46px;background:var(--grad);border-radius:12px;display:flex;align-items:center;justify-content:center;color:#06060a;font-size:0.95rem;flex-shrink:0;}
-    .ci-content h3{color:var(--accent);font-size:0.77rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;}
-    .ci-content p,.ci-content a{color:var(--text2);text-decoration:none;font-size:0.88rem;transition:color 0.2s;}
-    .ci-content a:hover{color:var(--accent);}
-    .socials{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;}
-    .social-btn{
-        width:40px;height:40px;border:1px solid var(--border);border-radius:10px;
-        display:flex;align-items:center;justify-content:center;
-        color:var(--accent);font-size:0.9rem;transition:all 0.3s;
-        background:var(--ag);text-decoration:none;
-    }
-    .social-btn:hover{background:var(--grad);color:#06060a;border-color:transparent;transform:translateY(-3px);box-shadow:0 6px 18px rgba(91,133,255,0.3);}
-    .contact-cta{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:32px;position:relative;overflow:hidden;}
-    .contact-cta::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:radial-gradient(circle,rgba(91,133,255,0.08),transparent 70%);border-radius:50%;}
-    .contact-cta h3{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;margin-bottom:12px;letter-spacing:-0.5px;}
-    .contact-cta h3 span{background:var(--grad-t);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
-    .contact-cta p{color:var(--text2);margin-bottom:22px;font-size:0.88rem;line-height:1.75;}
-    .cta-btns{display:flex;gap:10px;flex-wrap:wrap;}
-    .avail-row{display:flex;align-items:center;gap:10px;margin-top:26px;padding-top:22px;border-top:1px solid var(--border);}
-    .avail-dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80;flex-shrink:0;animation:pd 2s infinite;}
-    .avail-text{color:var(--text2);font-size:0.82rem;}
-    .location-text{color:var(--muted);font-size:0.78rem;margin-top:6px;}
-    @media(max-width:480px){.cta-btns{flex-direction:column;}.cta-btns .btn-primary,.cta-btns .btn-outline{width:100%;justify-content:center;}}
-
-    /* ── RESUME ── */
-    .resume-wrap{text-align:center;margin-top:50px;}
-    .resume-btn{
-        display:inline-flex;align-items:center;gap:10px;
-        padding:13px 30px;background:var(--grad);color:#06060a;
-        font-weight:700;border-radius:14px;text-decoration:none;font-size:0.88rem;
-        transition:all 0.3s var(--ease);box-shadow:0 4px 18px rgba(91,133,255,0.28);
-    }
-    .resume-btn:hover{transform:translateY(-3px);box-shadow:0 10px 32px rgba(91,133,255,0.44);}
-
-    /* ── BACK TO TOP ── */
-    #backToTop{
-        display:none;position:fixed;bottom:24px;right:24px;z-index:1000;
-        background:var(--grad);color:#06060a;border:none;outline:none;
-        width:44px;height:44px;border-radius:12px;font-size:0.9rem;
-        cursor:pointer;box-shadow:0 4px 18px rgba(91,133,255,0.38);transition:all 0.3s;
-    }
-    #backToTop:hover{transform:translateY(-3px) scale(1.05);}
-
-    /* ── FOOTER ── */
-    footer{text-align:center;padding:28px 20px;background:var(--bg2);border-top:1px solid var(--border);color:var(--muted);font-size:0.81rem;}
-    footer span{color:var(--accent);}
-
-    /* ── REVEAL ── */
-    .reveal{opacity:0;transform:translateY(28px);transition:opacity 0.72s var(--ease),transform 0.72s var(--ease);}
-    .reveal.visible{opacity:1;transform:translateY(0);}
-
-    /* ── MOBILE ── */
-    @media(max-width:480px){
-        section{padding:64px 16px;}
-        h2.sec-title{letter-spacing:-0.8px;}
-        .about-cards{grid-template-columns:1fr 1fr;}
-        .contact-cta{padding:22px 18px;}
-    }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jb Oyanib | Full Stack Web Developer in the Philippines</title>
+<meta name="description" content="Full stack web developer in Caloocan City, Philippines. I build business websites, custom web applications and management systems for businesses, schools and organizations.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Jay Boy P. Oyanib">
+<meta name="theme-color" content="#141413">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://jbpalmera.github.io/dev-jb-portfolio.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jb Oyanib">
+<meta property="og:title" content="Jb Oyanib | Full Stack Web Developer in the Philippines">
+<meta property="og:description" content="Full stack web developer in Caloocan City, Philippines. I build business websites, custom web applications and management systems for businesses, schools and organizations.">
+<meta property="og:url" content="https://jbpalmera.github.io/dev-jb-portfolio.github.io/">
+<meta property="og:image" content="https://jbpalmera.github.io/dev-jb-portfolio.github.io/assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/main.css">
+<script>(function(d){d.classList.add('js');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;d.classList.add('motion');setTimeout(function(){if(!window.motionReady)d.classList.remove('motion')},3000)})(document.documentElement)</script>
+<script src="assets/js/main.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jay Boy P. Oyanib","alternateName":"Jb Oyanib","jobTitle":"Full Stack Web Developer","image":"https://jbpalmera.github.io/dev-jb-portfolio.github.io/assets/profile/jb-oyanib.webp","url":"https://jbpalmera.github.io/dev-jb-portfolio.github.io/","email":"devJboyanib@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Caloocan City","addressRegion":"Metro Manila","addressCountry":"PH"},"sameAs":["https://github.com/Jbpalmera","https://www.linkedin.com/in/jay-boy-oyanib-09b304320","https://www.facebook.com/JBOYANIB","https://www.instagram.com/jboyanib_15/?hl=en","https://www.tiktok.com/@dev_jb_oyanib"]}</script>
 </head>
-<body class="loading">
-
-<!-- PRELOADER -->
-<div id="preloader">
-    <div class="pl-logo">{ Dev JB }</div>
-    <div class="pl-tagline">Full Stack · Trainer · AI Specialist</div>
-    <div class="pl-track"><div class="pl-fill" id="plFill"></div></div>
-    <div class="pl-pct" id="plPct">0%</div>
-</div>
-
-<!-- CURSOR -->
-<div class="c-dot" id="cDot"></div>
-<div class="c-ring" id="cRing"></div>
-
-<!-- NAV -->
-<nav id="navbar">
-    <div class="logo">{ Dev JB }</div>
-    <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
-        <span></span><span></span><span></span>
-    </button>
-    <ul id="navMenu">
-        <li><a href="#about" class="nav-link">About</a></li>
-        <li><a href="#skills" class="nav-link">Skills</a></li>
-        <li><a href="#projects" class="nav-link">Projects</a></li>
-        <li><a href="#awards" class="nav-link">Awards</a></li>
-        <li><a href="#education" class="nav-link">Education</a></li>
-        <li><a href="#experience" class="nav-link">Experience</a></li>
-        <li><a href="#contact" class="nav-link nav-cta">Hire Me</a></li>
-    </ul>
-</nav>
-
-<!-- HERO -->
-<header>
-    <div class="hero-bg" id="heroBg"></div>
-    <div class="hero-grid"></div>
-    <div class="orb orb1"></div>
-    <div class="orb orb2"></div>
-    <div class="header-content">
-        <div class="hero-badge"><span class="pulse-dot"></span>Available for new projects</div>
-        <h1 class="hero-title">Hello, I'm<br><span class="hero-name">Jb Palmera Oyanib</span></h1>
-        <div class="tw-wrap"><span id="tw"></span></div>
-        <p class="hero-desc">I build modern, high-performance web applications and train the next generation of tech professionals — helping businesses and people grow in the digital world.</p>
-        <div class="hero-btns">
-            <a href="#projects" class="btn-primary"><i class="fas fa-eye"></i>View My Work</a>
-            <a href="#contact" class="btn-outline"><i class="fas fa-bolt"></i>Hire Me</a>
-        </div>
-        <div class="hero-stats">
-            <div class="stat"><span class="stat-num" data-target="15" data-suffix="+">0+</span><div class="stat-label">Projects Delivered</div></div>
-            <div class="stat"><span class="stat-num" data-target="4" data-suffix="+">0+</span><div class="stat-label">Years Experience</div></div>
-            <div class="stat"><span class="stat-num" data-target="100" data-suffix="%">0%</span><div class="stat-label">Client Satisfaction</div></div>
-        </div>
-    </div>
-    <div class="scroll-hint"><div class="scroll-ln"></div><span>scroll</span></div>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap site-header__row">
+    <a class="brand" href="#top">Jb Oyanib</a>
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#work" data-spy>Work</a></li>
+        <li><a href="#services" data-spy>Services</a></li>
+        <li><a href="#about" data-spy>About</a></li>
+        <li><a href="#experience" data-spy>Experience</a></li>
+        <li><a class="site-nav__cta" href="#contact">Discuss a project</a></li>
+      </ul>
+    </nav>
+  </div>
 </header>
-
-<div class="divider"></div>
-
-<!-- ABOUT -->
-<section id="about" class="reveal">
-    <div class="sec-tag">01 / About</div>
-    <h2 class="sec-title">Building the <span>Digital Future</span></h2>
-    <div class="about-grid">
-        <div class="about-text">
-            <p>Hi, I'm <strong>Jb Oyanib</strong> — a passionate Full Stack Web Developer and <em>TESDA Certified Trainer</em> dedicated to helping businesses and individuals build modern, professional, and user-friendly websites.</p>
-            <p>I specialize in creating <strong>responsive designs</strong>, smooth <strong>animations</strong>, and seamless <strong>user experiences</strong> that don't just look good — they help you stand out online and convert visitors into clients.</p>
-            <p>Beyond coding, I serve as a <em>Generative AI Trainer at TESDA</em>, empowering the Filipino workforce with cutting-edge AI skills for the modern digital economy.</p>
-            <p>Whether you need a <strong>portfolio website</strong>, an <strong>e-commerce store</strong>, or a <strong>custom web application</strong>, I bring your ideas to life with clean code, reliable support, and a passion for excellence.</p>
-        </div>
-        <div class="about-cards">
-            <div class="about-card"><div class="about-card-icon">🏆</div><div class="about-card-num" data-target="4" data-suffix="+">4+</div><div class="about-card-label">Awards Won</div></div>
-            <div class="about-card"><div class="about-card-icon">💻</div><div class="about-card-num" data-target="15" data-suffix="+">15+</div><div class="about-card-label">Projects Built</div></div>
-            <div class="about-card"><div class="about-card-icon">🌍</div><div class="about-card-num" data-target="2" data-suffix="+">2+</div><div class="about-card-label">Countries Served</div></div>
-            <div class="about-card"><div class="about-card-icon">⭐</div><div class="about-card-num" data-target="100" data-suffix="%">100%</div><div class="about-card-label">Satisfaction Rate</div></div>
-        </div>
+<main id="main" tabindex="-1">
+<section class="hero" id="top">
+  <div class="hero__stage wrap">
+    <div class="hero__main">
+      <p class="hero__who"><strong>Jay Boy “Jb” Oyanib</strong>Full Stack Web Developer and TESDA Certified Trainer</p>
+      <h1><span class="word" style="--i:0"><span>I</span></span> <span class="word" style="--i:1"><span>build</span></span> <span class="word" style="--i:2"><span>digital</span></span> <span class="word" style="--i:3"><span>solutions</span></span> <span class="word" style="--i:4"><span>that</span></span> <span class="word" style="--i:5"><span>make</span></span> <span class="word" style="--i:6"><span>business</span></span> <span class="mark"><span class="word" style="--i:7"><span>work</span></span> <span class="word" style="--i:8"><span>better.</span></span></span></h1>
+      <p class="lead">From professional websites to customized business applications, I help organizations simplify workflows, improve operations, and turn ideas into practical digital solutions.</p>
+      <p class="actions">
+        <a class="button" href="#work">View selected work</a>
+        <a class="button button--quiet" href="#contact">Let’s discuss a project</a>
+      </p>
     </div>
+    <div class="hero__photo">
+      <img src="assets/profile/jb-oyanib.webp" srcset="assets/profile/jb-oyanib-600.webp 600w, assets/profile/jb-oyanib.webp 1100w" sizes="(min-width: 900px) 500px, 420px" width="1100" height="1100" alt="Portrait of Jb Oyanib in a navy suit and blue tie" fetchpriority="high">
+    </div>
+  </div>
+  <div class="hero__strip">
+    <dl class="facts hero__facts wrap">
+      <div><dt>Based in</dt><dd>Caloocan City, Metro Manila. Open to remote work worldwide.</dd></div>
+      <div><dt>Experience</dt><dd>Freelancing since 2022, with more than 15 websites built for clients</dd></div>
+      <div><dt>Certified</dt><dd>TESDA Trainer and Assessor, Web Development NC III</dd></div>
+    </dl>
+  </div>
 </section>
 
-<div class="divider"></div>
-
-<!-- SKILLS -->
-<section id="skills" class="reveal">
-    <div class="sec-tag">02 / Skills</div>
-    <h2 class="sec-title">My <span>Tech Stack</span></h2>
-    <p class="sec-sub">A full-stack toolkit built over years of hands-on development and real-world projects.</p>
-    <div class="frow">
-        <button class="fb active" onclick="filterSkills('all',this)">All</button>
-        <button class="fb" onclick="filterSkills('frontend',this)">Frontend</button>
-        <button class="fb" onclick="filterSkills('backend',this)">Backend</button>
-        <button class="fb" onclick="filterSkills('frameworks',this)">Frameworks</button>
-        <button class="fb" onclick="filterSkills('api',this)">API</button>
-        <button class="fb" onclick="filterSkills('iot',this)">IoT</button>
-        <button class="fb" onclick="filterSkills('tools',this)">Tools</button>
-    </div>
-    <div class="skills-grid" id="skillsGrid">
-        <div class="skill frontend"><img src="https://cdn.worldvectorlogo.com/logos/html-1.svg" alt="HTML5"><p>HTML5</p><div class="skill-level"><div class="skill-bar" style="--level:90%"></div></div></div>
-        <div class="skill frontend"><img src="https://cdn.worldvectorlogo.com/logos/css-3.svg" alt="CSS3"><p>CSS3</p><div class="skill-level"><div class="skill-bar" style="--level:85%"></div></div></div>
-        <div class="skill frontend"><img src="https://cdn.worldvectorlogo.com/logos/bootstrap-5-1.svg" alt="Bootstrap"><p>Bootstrap</p><div class="skill-level"><div class="skill-bar" style="--level:80%"></div></div></div>
-        <div class="skill frontend"><img src="https://cdn.worldvectorlogo.com/logos/react-2.svg" alt="React"><p>React</p><div class="skill-level"><div class="skill-bar" style="--level:75%"></div></div></div>
-        <div class="skill frontend"><img src="https://cdn.worldvectorlogo.com/logos/tailwindcss.svg" alt="Tailwind"><p>TailwindCSS</p><div class="skill-level"><div class="skill-bar" style="--level:70%"></div></div></div>
-        <div class="skill frontend"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript"><p>JavaScript</p><div class="skill-level"><div class="skill-bar" style="--level:90%"></div></div></div>
-        <div class="skill backend"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" alt="PHP"><p>PHP</p><div class="skill-level"><div class="skill-bar" style="--level:85%"></div></div></div>
-        <div class="skill backend"><img src="https://cdn.worldvectorlogo.com/logos/java-4.svg" alt="Java"><p>Java</p><div class="skill-level"><div class="skill-bar" style="--level:75%"></div></div></div>
-        <div class="skill backend"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL"><p>MySQL</p><div class="skill-level"><div class="skill-bar" style="--level:85%"></div></div></div>
-        <div class="skill backend"><img src="https://cdn.worldvectorlogo.com/logos/postgresql.svg" alt="PostgreSQL"><p>PostgreSQL</p><div class="skill-level"><div class="skill-bar" style="--level:75%"></div></div></div>
-        <div class="skill frameworks"><img src="https://cdn.worldvectorlogo.com/logos/laravel-2.svg" alt="Laravel"><p>Laravel</p><div class="skill-level"><div class="skill-bar" style="--level:80%"></div></div></div>
-        <div class="skill frameworks"><img src="https://cdn.worldvectorlogo.com/logos/lumen-1.svg" alt="Lumen"><p>Lumen</p><div class="skill-level"><div class="skill-bar" style="--level:70%"></div></div></div>
-        <div class="skill frameworks"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/codeigniter/codeigniter-plain.svg" alt="CodeIgniter 4"><p>CodeIgniter4</p><div class="skill-level"><div class="skill-bar" style="--level:70%"></div></div></div>
-        <div class="skill api"><img src="https://cdn.worldvectorlogo.com/logos/postman.svg" alt="Postman"><p>Postman</p><div class="skill-level"><div class="skill-bar" style="--level:85%"></div></div></div>
-        <div class="skill api"><img src="https://cdn.worldvectorlogo.com/logos/rest-63.svg" alt="REST API"><p>REST API</p><div class="skill-level"><div class="skill-bar" style="--level:80%"></div></div></div>
-        <div class="skill iot"><img src="https://cdn.worldvectorlogo.com/logos/arduino-1.svg" alt="Arduino"><p>Arduino</p><div class="skill-level"><div class="skill-bar" style="--level:75%"></div></div></div>
-        <div class="skill iot"><img src="https://cdn-icons-png.flaticon.com/512/2867/2867725.png" alt="Robotics"><p>Robotics</p><div class="skill-level"><div class="skill-bar" style="--level:70%"></div></div></div>
-        <div class="skill tools"><img src="https://cdn.worldvectorlogo.com/logos/visual-studio-code-1.svg" alt="VS Code"><p>VS Code</p><div class="skill-level"><div class="skill-bar" style="--level:95%"></div></div></div>
-        <div class="skill tools"><img src="https://cdn.worldvectorlogo.com/logos/git-icon.svg" alt="Git"><p>Git</p><div class="skill-level"><div class="skill-bar" style="--level:85%"></div></div></div>
-        <div class="skill tools"><img src="https://github.githubassets.com/assets/GitHub-Mark-ea2971cee799.png" alt="GitHub"><p>GitHub</p><div class="skill-level"><div class="skill-bar" style="--level:85%"></div></div></div>
-        <div class="skill tools"><img src="https://cdn.worldvectorlogo.com/logos/nodejs-icon.svg" alt="Node.js"><p>Node.js</p><div class="skill-level"><div class="skill-bar" style="--level:80%"></div></div></div>
-        <div class="skill tools"><img src="https://cdn.worldvectorlogo.com/logos/mongodb-icon-1.svg" alt="MongoDB"><p>MongoDB</p><div class="skill-level"><div class="skill-bar" style="--level:75%"></div></div></div>
-        <div class="skill tools"><img src="https://upload.wikimedia.org/wikipedia/commons/3/33/Figma-logo.svg" alt="Figma"><p>Figma</p><div class="skill-level"><div class="skill-bar" style="--level:85%"></div></div></div>
-        <div class="skill tools"><img src="https://upload.wikimedia.org/wikipedia/commons/a/af/Adobe_Photoshop_CC_icon.svg" alt="Photoshop"><p>Photoshop</p><div class="skill-level"><div class="skill-bar" style="--level:80%"></div></div></div>
-        <div class="skill tools"><img src="https://www.pngall.com/wp-content/uploads/13/Canva-Logo-PNG.png" alt="Canva"><p>Canva</p><div class="skill-level"><div class="skill-bar" style="--level:80%"></div></div></div>
-    </div>
+<section class="section wrap" id="work">
+  <header class="section__head" data-reveal>
+    <h2>Selected work</h2>
+    <p>Real systems for schools, businesses and internal teams. Open a project to see its screens and how it works.</p>
+  </header>
+  <ul class="cards">
+    <li class="card" data-reveal="card">
+      <div class="card__media"><img src="assets/projects/sldm/homepage.webp" srcset="assets/projects/sldm/homepage-320.webp 320w, assets/projects/sldm/homepage-800.webp 800w, assets/projects/sldm/homepage.webp 1600w" sizes="(min-width: 1100px) 220px, (min-width: 600px) 45vw, 130px" width="1600" height="1000" alt="SLDM College homepage with the headline Empowering Minds. Transforming Futures. over a photo of the campus" loading="lazy" decoding="async"></div>
+      <div class="card__body">
+        <h3><a href="projects/sldm-colleges/">SLDM Colleges</a></h3>
+        <p>School website with online admission and a staff control panel.</p>
+        <p class="card__more" aria-hidden="true">View details<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></p>
+      </div>
+    </li>
+    <li class="card" data-reveal="card">
+      <div class="card__media"><img src="assets/projects/icct-cdjp/student-dashboard.webp" srcset="assets/projects/icct-cdjp/student-dashboard-320.webp 320w, assets/projects/icct-cdjp/student-dashboard-800.webp 800w, assets/projects/icct-cdjp/student-dashboard.webp 1600w" sizes="(min-width: 1100px) 220px, (min-width: 600px) 45vw, 130px" width="1600" height="1000" alt="Student dashboard with requirement progress, submission deadline and recent document activity" loading="lazy" decoding="async"></div>
+      <div class="card__body">
+        <h3><a href="projects/icct-cdjp/">ICCT CDJP Portal</a></h3>
+        <p>Internship requirements, document review and job placement online.</p>
+        <p class="card__more" aria-hidden="true">View details<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></p>
+      </div>
+    </li>
+    <li class="card" data-reveal="card">
+      <div class="card__media"><img style="object-position:right top" src="assets/projects/ride-hailing-car-rental/admin-live-operations.webp" srcset="assets/projects/ride-hailing-car-rental/admin-live-operations-320.webp 320w, assets/projects/ride-hailing-car-rental/admin-live-operations-800.webp 800w, assets/projects/ride-hailing-car-rental/admin-live-operations.webp 1600w" sizes="(min-width: 1100px) 220px, (min-width: 600px) 45vw, 130px" width="1600" height="1000" alt="Live operations page with driver counts and a map of Metro Manila showing five vehicles" loading="lazy" decoding="async"></div>
+      <div class="card__body">
+        <h3><a href="projects/ride-hailing-car-rental/">Tech Thingz Ride-Hailing and Car Rental Platform</a></h3>
+        <p>Car rental website, dispatch dashboard and mobile apps.</p>
+        <p class="card__more" aria-hidden="true">View details<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></p>
+      </div>
+    </li>
+    <li class="card" data-reveal="card">
+      <div class="card__media"><img src="assets/projects/real-estate/homepage.webp" srcset="assets/projects/real-estate/homepage-320.webp 320w, assets/projects/real-estate/homepage-800.webp 800w, assets/projects/real-estate/homepage.webp 1600w" sizes="(min-width: 1100px) 220px, (min-width: 600px) 45vw, 130px" width="1600" height="1000" alt="Real estate homepage with property search and a featured house" loading="lazy" decoding="async"></div>
+      <div class="card__body">
+        <h3><a href="projects/real-estate-platform/">Real Estate Platform</a></h3>
+        <p>Property listings, site visit booking and a lead pipeline.</p>
+        <p class="card__more" aria-hidden="true">View details<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></p>
+      </div>
+    </li>
+    <li class="card" data-reveal="card">
+      <div class="card__media"><img src="assets/projects/business-resource-manager/sign-in.webp" srcset="assets/projects/business-resource-manager/sign-in-320.webp 320w, assets/projects/business-resource-manager/sign-in-800.webp 800w, assets/projects/business-resource-manager/sign-in.webp 1600w" sizes="(min-width: 1100px) 220px, (min-width: 600px) 45vw, 130px" width="1600" height="720" alt="Business Resource Manager sign-in screen with company selection" loading="lazy" decoding="async"></div>
+      <div class="card__body">
+        <h3><a href="projects/business-resource-manager/">Business Resource Manager</a></h3>
+        <p>Finance, inventory and supply chain processes in one platform.</p>
+        <p class="card__more" aria-hidden="true">View details<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></p>
+      </div>
+    </li>
+    <li class="card" data-reveal="card">
+      <div class="card__media"><img style="object-position:center top" src="assets/projects/hris/module-launcher.webp" srcset="assets/projects/hris/module-launcher-320.webp 320w, assets/projects/hris/module-launcher-800.webp 800w, assets/projects/hris/module-launcher.webp 1598w" sizes="(min-width: 1100px) 220px, (min-width: 600px) 45vw, 130px" width="1598" height="685" alt="HRIS launcher with Employee Manager, Timekeeping, Payroll and Loan modules" loading="lazy" decoding="async"></div>
+      <div class="card__body">
+        <h3><a href="projects/hris/">Human Resource Information System</a></h3>
+        <p>Employee records, timekeeping, payroll and loans in one system.</p>
+        <p class="card__more" aria-hidden="true">View details<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></p>
+      </div>
+    </li>
+    <li class="card" data-reveal="card">
+      <div class="card__media"><img src="assets/projects/eminence-va/homepage.webp" srcset="assets/projects/eminence-va/homepage-320.webp 320w, assets/projects/eminence-va/homepage-800.webp 800w, assets/projects/eminence-va/homepage.webp 1600w" sizes="(min-width: 1100px) 220px, (min-width: 600px) 45vw, 130px" width="1600" height="1000" alt="Eminence VA Solutions homepage with consultation and services buttons" loading="lazy" decoding="async"></div>
+      <div class="card__body">
+        <h3><a href="projects/eminence-va/">Eminence VA Solutions</a></h3>
+        <p>Lead generation website with built-in consultation booking.</p>
+        <p class="card__more" aria-hidden="true">View details<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></p>
+      </div>
+    </li>
+    <li class="card" data-reveal="card">
+      <div class="card__media"><img src="assets/projects/zzm-trading/storefront.webp" srcset="assets/projects/zzm-trading/storefront-320.webp 320w, assets/projects/zzm-trading/storefront-800.webp 800w, assets/projects/zzm-trading/storefront.webp 1600w" sizes="(min-width: 1100px) 220px, (min-width: 600px) 45vw, 130px" width="1600" height="1000" alt="ZZM Trading homepage with a featured gaming laptop banner" loading="lazy" decoding="async"></div>
+      <div class="card__body">
+        <h3><a href="projects/zzm-trading/">ZZM Trading</a></h3>
+        <p>Online store for laptops with orders, stock and sales reports.</p>
+        <p class="card__more" aria-hidden="true">View details<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></p>
+      </div>
+    </li>
+    <li class="card" data-reveal="card">
+      <div class="card__media"><img src="assets/projects/dict-recommender/recommended-courses.webp" srcset="assets/projects/dict-recommender/recommended-courses-320.webp 320w, assets/projects/dict-recommender/recommended-courses-800.webp 800w, assets/projects/dict-recommender/recommended-courses.webp 1600w" sizes="(min-width: 1100px) 220px, (min-width: 600px) 45vw, 130px" width="1600" height="941" alt="Recommended courses with difficulty and rating" loading="lazy" decoding="async"></div>
+      <div class="card__body">
+        <h3><a href="projects/dict-recommender/">DICT Course Recommender</a></h3>
+        <p>Training portal that recommends courses to learners.</p>
+        <p class="card__more" aria-hidden="true">View details<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></p>
+      </div>
+    </li>
+    <li class="card" data-reveal="card">
+      <div class="card__media card__media--portrait"><img src="assets/projects/dlsu-volleyball/season-matches.webp" srcset="assets/projects/dlsu-volleyball/season-matches-320.webp 320w, assets/projects/dlsu-volleyball/season-matches.webp 780w" sizes="(min-width: 1100px) 220px, (min-width: 600px) 45vw, 130px" width="780" height="1625" alt="Post-game reports listed by match for season 87" loading="lazy" decoding="async"></div>
+      <div class="card__body">
+        <h3><a href="projects/dlsu-volleyball/">DLSU Volleyball Records</a></h3>
+        <p>Mobile app for post-game reports by season, team and player.</p>
+        <p class="card__more" aria-hidden="true">View details<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></p>
+      </div>
+    </li>
+  </ul>
+  <div class="earlier">
+    <h3 data-reveal>More projects</h3>
+    <ul class="rows">
+      <li data-reveal="row"><h4>HRIS Mobile</h4><p>Mobile application for the Human Resource Information System of Accounting Software Consultants International Inc.</p><p class="tech-line">Mobile application</p></li>
+      <li data-reveal="row"><h4>Marj Laynesa Catering Booking System</h4><p>A booking platform for a growing food business, with online booking, menu management and integration with multiple payment gateways. Thesis project.</p><p class="tech-line">HTML/CSS/JS, PHP, MySQL, Payment API</p></li>
+      <li data-reveal="row"><h4>Lab Guard Pro IoT Security System</h4><p>An award-winning laboratory security system that connects Arduino sensors to a web application, with real-time monitoring, alerts and remote access. Completed.</p><p class="tech-line">Arduino, IoT, sensor networks, web integration</p></li>
+    </ul>
+  </div>
 </section>
 
-<div class="divider"></div>
-
-<!-- PROJECTS -->
-<section id="projects" class="reveal">
-    <div class="sec-tag">03 / Projects</div>
-    <h2 class="sec-title">Work That <span>Speaks</span></h2>
-    <p class="sec-sub">From enterprise systems to client websites — built with precision, delivered with purpose.</p>
-    <div class="frow">
-        <button class="fb active" data-filter="all">All Projects</button>
-        <button class="fb" data-filter="web">Web Dev</button>
-        <button class="fb" data-filter="iot">IoT & Embedded</button>
-        <button class="fb" data-filter="ecommerce">E-commerce</button>
-        <button class="fb" data-filter="current">Current</button>
-        <button class="fb" data-filter="freelance">Freelance</button>
-    </div>
-    <div class="proj-grid">
-
-        <div class="project-card" data-category="web,current">
-            <span class="proj-status status-development">In Development</span>
-            <div class="proj-img"><img src="https://drive.google.com/thumbnail?id=1bRp04gU6MwhvhlqTGyyws67TIiWuBWqM&sz=w1920-h1080" alt="BRM System"><div class="proj-img-ov"></div></div>
-            <div class="proj-body">
-                <h3 class="proj-title">Business Resource Manager (BRM)</h3>
-                <p class="proj-desc">A comprehensive business resource manager built with Laravel to streamline client interactions and all business processes.</p>
-                <div class="proj-feat">
-                    <div class="proj-feat-item"><i class="fas fa-check-circle"></i> Client Management Module</div>
-                    <div class="proj-feat-item"><i class="fas fa-check-circle"></i> Automated Reporting System</div>
-                    <div class="proj-feat-item"><i class="fas fa-check-circle"></i> All Business Transactions</div>
-                </div>
-                <div class="proj-tech"><span class="tech-tag">Laravel</span><span class="tech-tag">MySQL</span><span class="tech-tag">JavaScript</span><span class="tech-tag">Bootstrap</span></div>
-                <div class="proj-quote">"The BRM system has transformed how we manage client relationships and track business opportunities."<span class="client-name">— ASCII Solutions</span></div>
-            </div>
+<section class="section band" id="services">
+  <div class="wrap">
+    <header class="section__head" data-reveal>
+      <h2>How I can help</h2>
+      <p>Most projects start with a problem, not a list of features. These are the ones I can help you solve.</p>
+    </header>
+    <ul class="services">
+      <li class="service" data-reveal="row">
+        <p class="service__problem">People look up your business and find little, or nothing at all.</p>
+        <div>
+          <h3>Business website development</h3>
+          <p>A professional website that explains what you do, shows that you are credible, and gives visitors a clear way to inquire.</p>
         </div>
-
-        <div class="project-card" data-category="web,current">
-            <span class="proj-status status-development">In Development</span>
-            <div class="proj-img"><img src="https://drive.google.com/thumbnail?id=1poTXAxf7IQ_UxTC5cFuf4qGix8ILLjQV&sz=w1920-h1080" alt="HRIS System"><div class="proj-img-ov"></div></div>
-            <div class="proj-body">
-                <h3 class="proj-title">Human Resource Information System (HRIS)</h3>
-                <p class="proj-desc">Microservices-based HR system with React.js frontend and Laravel Lumen backend for comprehensive human resource management.</p>
-                <div class="proj-feat">
-                    <div class="proj-feat-item"><i class="fas fa-check-circle"></i> Employee Management</div>
-                    <div class="proj-feat-item"><i class="fas fa-check-circle"></i> Payroll Processing</div>
-                    <div class="proj-feat-item"><i class="fas fa-check-circle"></i> Advanced Reporting Dashboard</div>
-                </div>
-                <div class="proj-tech"><span class="tech-tag">React.js</span><span class="tech-tag">Lumen</span><span class="tech-tag">Microservices</span><span class="tech-tag">REST API</span></div>
-                <div class="proj-quote">"The reporting module developed by JB has provided us with invaluable insights into our workforce analytics."<span class="client-name">— ASCII Solutions</span></div>
-            </div>
+        <p class="service__proof"><a class="link" href="projects/eminence-va/"><span class="sr-only">Related project: </span>Eminence VA Solutions<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p>
+      </li>
+      <li class="service" data-reveal="row">
+        <p class="service__problem">Work moves through paper, chat threads and spreadsheets.</p>
+        <div>
+          <h3>Custom web application development</h3>
+          <p>I turn a manual process into a web application built around the way your team already works, with the right access for each person.</p>
         </div>
-
-        <div class="project-card" data-category="web,current,freelance" style="cursor:pointer;" onclick="window.open('https://ognimohub.com/','_blank')">
-            <span class="proj-status status-development">Freelance · In Dev</span>
-            <div class="proj-link-badge"><i class="fas fa-external-link-alt"></i> Visit Site</div>
-            <div class="proj-img"><img src="https://gridinsoft.com/img/scr/site/ognimohub-com.jpeg" alt="Ognimohub"><div class="proj-img-ov"></div></div>
-            <div class="proj-ov"><div class="proj-visit"><i class="fas fa-external-link-alt"></i> Visit ognimohub.com</div></div>
-            <div class="proj-body">
-                <h3 class="proj-title">Ognimohub</h3>
-                <p class="proj-desc">An all-in-one cross-platform Mobile Financial Services solution for individuals, agents, and merchants. Enables secure digital transactions, global payments, money transfers, and virtual card management.</p>
-                <div class="proj-feat">
-                    <div class="proj-feat-item"><i class="fas fa-check-circle"></i> E-wallet System</div>
-                    <div class="proj-feat-item"><i class="fas fa-check-circle"></i> International Transactions</div>
-                    <div class="proj-feat-item"><i class="fas fa-check-circle"></i> Safe & Secure Payments</div>
-                </div>
-                <div class="proj-tech"><span class="tech-tag">React.js</span><span class="tech-tag">Flutter</span><span class="tech-tag">Microservices</span><span class="tech-tag">REST API</span></div>
-                <div class="proj-quote">"Ognimohub has revolutionized my financial experience, making transactions effortless and hassle-free."<span class="client-name">— Ognimohub User</span></div>
-            </div>
+        <p class="service__proof"><a class="link" href="projects/icct-cdjp/"><span class="sr-only">Related project: </span>ICCT CDJP Portal<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p>
+      </li>
+      <li class="service" data-reveal="row">
+        <p class="service__problem">Records sit in different places and reports take too long.</p>
+        <div>
+          <h3>Business management systems</h3>
+          <p>Systems for employees, inventory, reservations, enrollment and reporting, so daily operations run from one source of information.</p>
         </div>
-
-        <div class="project-card" data-category="web,freelance" style="cursor:pointer;" onclick="window.open('https://eminencevasolutions.com','_blank')">
-            <span class="proj-status status-live">Live · Freelance</span>
-            <div class="proj-link-badge"><i class="fas fa-external-link-alt"></i> Visit Site</div>
-            <div class="proj-img"><img src="https://drive.google.com/thumbnail?id=1A0l6mb2YQ4keP84xObtn1I9AMQiecMak&sz=w1920-h1080" alt="Eminence VA Solutions"><div class="proj-img-ov"></div></div>
-            <div class="proj-ov"><div class="proj-visit"><i class="fas fa-external-link-alt"></i> Visit eminencevasolutions.com</div></div>
-            <div class="proj-body">
-                <h3 class="proj-title">Eminence VA Solutions</h3>
-                <p class="proj-desc">A modern lead-generation website for a client offering professional Virtual Assistant services. Helps businesses find skilled VAs, understand services, and book consultations through an integrated GoHighLevel system.</p>
-                <div class="proj-feat">
-                    <div class="proj-feat-item"><i class="fas fa-check-circle"></i> VA Service Landing Pages</div>
-                    <div class="proj-feat-item"><i class="fas fa-check-circle"></i> Lead Capture & Booking (GoHighLevel)</div>
-                    <div class="proj-feat-item"><i class="fas fa-check-circle"></i> Responsive & Conversion-Focused</div>
-                </div>
-                <div class="proj-tech"><span class="tech-tag">HTML/CSS/JS</span><span class="tech-tag">GoHighLevel</span><span class="tech-tag">Responsive Design</span><span class="tech-tag">Lead Generation</span></div>
-                <div class="proj-quote">"The website significantly improved our client inquiries and made our VA services more professional and accessible."<span class="client-name">— Eminence VA Solutions</span></div>
-            </div>
+        <p class="service__proof"><a class="link" href="projects/sldm-colleges/"><span class="sr-only">Related project: </span>SLDM Colleges<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p>
+      </li>
+      <li class="service" data-reveal="row">
+        <p class="service__problem">Customers want to order online, but orders arrive by message.</p>
+        <div>
+          <h3>E-commerce development</h3>
+          <p>An online store with product management, ordering, stock monitoring and payment options such as GCash, Maya and PayPal.</p>
         </div>
-
-        <div class="project-card" data-category="web,ecommerce">
-            <span class="proj-status status-live">Thesis Project</span>
-            <div class="proj-img"><img src="https://drive.google.com/thumbnail?id=1sKLgN3O6pDWDuAw9ajqvkPyec9GMtRgR&sz=w1920-h1080" alt="Marj Laynesa Catering"><div class="proj-img-ov"></div></div>
-            <div class="proj-body">
-                <h3 class="proj-title">Marj Laynesa Catering Booking System</h3>
-                <p class="proj-desc">A complete catering service booking platform with integrated payment processing for a growing food business.</p>
-                <div class="proj-feat">
-                    <div class="proj-feat-item"><i class="fas fa-check-circle"></i> Online Booking System</div>
-                    <div class="proj-feat-item"><i class="fas fa-check-circle"></i> Multi-payment Gateway Integration</div>
-                    <div class="proj-feat-item"><i class="fas fa-check-circle"></i> Menu Management</div>
-                </div>
-                <div class="proj-tech"><span class="tech-tag">HTML/CSS/JS</span><span class="tech-tag">PHP</span><span class="tech-tag">Payment API</span><span class="tech-tag">MySQL</span></div>
-                <div class="proj-quote">"Our online bookings increased by 40% after launching the new system."<span class="client-name">— Marj Laynesa Owner</span></div>
-            </div>
+        <p class="service__proof"><a class="link" href="projects/zzm-trading/"><span class="sr-only">Related project: </span>ZZM Trading<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p>
+      </li>
+      <li class="service" data-reveal="row">
+        <p class="service__problem">Your current system still works, but it is hard to change.</p>
+        <div>
+          <h3>System modernization</h3>
+          <p>I improve existing applications or move them to a current framework while keeping the functions people depend on.</p>
         </div>
-
-        <div class="project-card" data-category="web,ecommerce">
-            <span class="proj-status status-live">Thesis Project</span>
-            <div class="proj-img"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQBBee3XsnCW5-cEVz5hHknr7wEiu-EvbwddA&s" alt="ZZM Trading"><div class="proj-img-ov"></div></div>
-            <div class="proj-body">
-                <h3 class="proj-title">ZZM Trading Online Ordering System</h3>
-                <p class="proj-desc">E-commerce platform for ZZM Trading with complete product management and multiple payment options including GCash and PayMaya.</p>
-                <div class="proj-feat">
-                    <div class="proj-feat-item"><i class="fas fa-check-circle"></i> Product Catalog</div>
-                    <div class="proj-feat-item"><i class="fas fa-check-circle"></i> Shopping Cart</div>
-                    <div class="proj-feat-item"><i class="fas fa-check-circle"></i> Order Tracking</div>
-                </div>
-                <div class="proj-tech"><span class="tech-tag">HTML/CSS/JS</span><span class="tech-tag">PHP</span><span class="tech-tag">GCash API</span><span class="tech-tag">PayMaya API</span></div>
-                <div class="proj-quote">"The seamless ordering process and multiple payment options significantly improved our customer experience."<span class="client-name">— ZZM Trading Manager</span></div>
-            </div>
+        <p class="service__proof"><a class="link" href="projects/business-resource-manager/"><span class="sr-only">Related project: </span>Business Resource Manager<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p>
+      </li>
+      <li class="service" data-reveal="row">
+        <p class="service__problem">You know something should be automated, but not where to start.</p>
+        <div>
+          <h3>Technical consultation</h3>
+          <p>We go through your process, identify what is worth automating, and plan the work in steps you can budget for.</p>
         </div>
-
-        <div class="project-card" data-category="iot">
-            <span class="proj-status status-completed">Completed</span>
-            <div class="proj-img"><img src="https://drive.google.com/thumbnail?id=1t2cMhcukLFXcQZ-6OpTjZTXgazv--iAz&sz=w1920-h1080" alt="Lab Guard Pro"><div class="proj-img-ov"></div></div>
-            <div class="proj-body">
-                <h3 class="proj-title">Lab Guard Pro IoT Security System</h3>
-                <p class="proj-desc">An award-winning IoT laboratory security system with Arduino sensors and web application integration for real-time monitoring.</p>
-                <div class="proj-feat">
-                    <div class="proj-feat-item"><i class="fas fa-check-circle"></i> Real-time Monitoring</div>
-                    <div class="proj-feat-item"><i class="fas fa-check-circle"></i> Alert System</div>
-                    <div class="proj-feat-item"><i class="fas fa-check-circle"></i> Remote Access</div>
-                </div>
-                <div class="proj-tech"><span class="tech-tag">Arduino</span><span class="tech-tag">IoT</span><span class="tech-tag">Web Integration</span><span class="tech-tag">Sensor Networks</span></div>
-                <div class="proj-quote">"This innovative solution won multiple awards for its practical application of IoT technology in security."<span class="client-name">— Competition Judges</span></div>
-            </div>
-        </div>
-
-    </div>
+        <p class="service__proof"><a class="link" href="#contact">Ask a question<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></p>
+      </li>
+    </ul>
+  </div>
 </section>
 
-<div class="divider"></div>
-
-<!-- AWARDS -->
-<section id="awards" class="reveal">
-    <div class="sec-tag">04 / Recognition</div>
-    <h2 class="sec-title">Awards & <span>Certifications</span></h2>
-    <p class="sec-sub">Recognitions and credentials that demonstrate expertise and commitment to professional excellence.</p>
-    <div class="frow">
-        <button class="fb active" onclick="filterAwards('all',this)">All Achievements</button>
-        <button class="fb" onclick="filterAwards('award',this)">Awards</button>
-        <button class="fb" onclick="filterAwards('certificate',this)">Certifications</button>
+<section class="section wrap split" id="about">
+  <div>
+    <h2 data-reveal>About</h2>
+    <div class="about__photo" data-reveal="photo">
+      <div class="frame"><img src="assets/profile/jb-oyanib-barong.webp" srcset="assets/profile/jb-oyanib-barong-480.webp 480w, assets/profile/jb-oyanib-barong.webp 915w" sizes="(min-width: 900px) 30vw, 320px" width="915" height="1144" alt="Jb Oyanib smiling, seated in a cream barong with black embroidery" loading="lazy" decoding="async"></div>
     </div>
-    <div class="awards-grid">
-        <div class="award-card" data-category="award"><span class="badge badge-award">Award</span><div class="award-icon"><i class="fas fa-trophy"></i></div><h3 class="award-title">Best Programmer of the Year 2024</h3><div class="award-issuer"><i class="fas fa-building"></i> Special Recognition Award</div><p class="award-desc">Acknowledged for exceptional programming skills, innovative problem-solving, and outstanding contributions to software development projects throughout the year.</p><div class="award-date"><i class="far fa-calendar-alt"></i> May 2024</div></div>
-        <div class="award-card" data-category="award"><span class="badge badge-award">Award</span><div class="award-icon"><i class="fas fa-medal"></i></div><h3 class="award-title">IoT / Embedded System Champion</h3><div class="award-issuer"><i class="fas fa-building"></i> Technology Innovation Competition</div><p class="award-desc">Recognized for developing the innovative Lab Guard Pro system, showcasing excellence in IoT implementation and embedded systems design.</p><div class="award-date"><i class="far fa-calendar-alt"></i> March 2024</div></div>
-        <div class="award-card" data-category="award"><span class="badge badge-award">Award</span><div class="award-icon"><i class="fas fa-award"></i></div><h3 class="award-title">Best in Web Application Development</h3><div class="award-issuer"><i class="fas fa-building"></i> Tech Innovation Awards</div><p class="award-desc">Awarded for excellence in designing and implementing the web application component of the Lab Guard Pro system with exceptional UI/UX and functionality.</p><div class="award-date"><i class="far fa-calendar-alt"></i> February 2024</div></div>
-        <div class="award-card" data-category="award"><span class="badge badge-award">Award</span><div class="award-icon"><i class="fas fa-microchip"></i></div><h3 class="award-title">Best in IoT Hardware Category</h3><div class="award-issuer"><i class="fas fa-building"></i> IoT Innovation Challenge</div><p class="award-desc">Recognized for outstanding hardware design and implementation in the Lab Guard Pro IoT security system with innovative sensor integration.</p><div class="award-date"><i class="far fa-calendar-alt"></i> February 2024</div></div>
-
-        <!-- NEW: Trainer's Methodology -->
-        <div class="award-card" data-category="certificate"><span class="badge badge-cert">Certification</span><div class="award-icon"><i class="fas fa-chalkboard-teacher"></i></div><h3 class="award-title">Trainer's Methodology Level 1</h3><div class="award-issuer"><i class="fas fa-building"></i> TESDA</div><p class="award-desc">Nationally certified as a Trainer and Assessor for Web Development NC III. Completed Trainer's Methodology Level 1, qualifying to deliver and assess TESDA-registered qualifications in Web Development.</p><div class="award-date"><i class="far fa-calendar-alt"></i> June 17, 2026</div></div>
-
-        <div class="award-card" data-category="certificate"><span class="badge badge-cert">Certification</span><div class="award-icon"><i class="fas fa-certificate"></i></div><h3 class="award-title">NC III Web Development</h3><div class="award-issuer"><i class="fas fa-building"></i> TESDA</div><p class="award-desc">Official certification demonstrating competence in developing web applications, creating responsive websites, using front-end and back-end technologies, and managing web content and databases.</p><div class="award-date"><i class="far fa-calendar-alt"></i> April 2026</div></div>
-        <div class="award-card" data-category="certificate"><span class="badge badge-cert">Certification</span><div class="award-icon"><i class="fas fa-certificate"></i></div><h3 class="award-title">NCII Computer System Servicing</h3><div class="award-issuer"><i class="fas fa-building"></i> TESDA</div><p class="award-desc">Official certification demonstrating competence in installing, configuring, and maintaining computer systems and networks.</p><div class="award-date"><i class="far fa-calendar-alt"></i> January 2024</div></div>
-        <div class="award-card" data-category="certificate"><span class="badge badge-cert">Certification</span><div class="award-icon"><i class="fas fa-certificate"></i></div><h3 class="award-title">Level 2 Computer Programmer Assistant</h3><div class="award-issuer"><i class="fas fa-building"></i> Royal Institute of Singapore</div><p class="award-desc">International certification recognizing proficiency in programming fundamentals, algorithm design, and software development methodologies.</p><div class="award-date"><i class="far fa-calendar-alt"></i> November 2022</div></div>
-        <div class="award-card" data-category="certificate"><span class="badge badge-cert">Certification</span><div class="award-icon"><i class="fas fa-certificate"></i></div><h3 class="award-title">Member — Royal Institute of Information Technology</h3><div class="award-issuer"><i class="fas fa-building"></i> Royal Institute of Singapore</div><p class="award-desc">Professional membership recognizing expertise and commitment to the field of information technology and software development.</p><div class="award-date"><i class="far fa-calendar-alt"></i> October 2022</div></div>
-        <div class="award-card" data-category="certificate"><span class="badge badge-cert">Certification</span><div class="award-icon"><i class="fas fa-certificate"></i></div><h3 class="award-title">Canva Beyond Certificate</h3><div class="award-issuer"><i class="fas fa-building"></i> DICT</div><p class="award-desc">Certification in advanced graphic design and visual communication using Canva, demonstrating proficiency in creating professional marketing materials.</p><div class="award-date"><i class="far fa-calendar-alt"></i> August 2022</div></div>
-        <div class="award-card" data-category="certificate"><span class="badge badge-cert">Certification</span><div class="award-icon"><i class="fas fa-certificate"></i></div><h3 class="award-title">Radio Access Network</h3><div class="award-issuer"><i class="fas fa-building"></i> USAID Webinar Series</div><p class="award-desc">Certification in radio access network technologies, covering fundamentals of wireless communication systems and network infrastructure.</p><div class="award-date"><i class="far fa-calendar-alt"></i> June 2022</div></div>
-    </div>
+  </div>
+  <div class="prose">
+    <p class="statement" data-reveal>I don’t just build websites. I develop digital solutions that help businesses work smarter.</p>
+    <p data-reveal>I’m Jay Boy Oyanib, though most people call me Jb. I’m a full stack web developer with a degree in Computer Science. I have been freelancing since 2022 and have built more than 15 websites for clients in the Philippines and abroad, including portfolio websites, e-commerce stores and custom web applications.</p>
+    <p data-reveal>Much of my work is software people use as part of their day: portals where documents get reviewed, systems that hold employee or student records, and stores that have to keep track of stock. Alongside freelance work, I am the Information Technology Head of SLDM Colleges of Quezon City, and I develop business applications at Accounting Software Consultants International Inc.</p>
+    <p data-reveal>I also teach. I’m a TESDA certified Trainer and Assessor for Web Development NC III, and I have taught Generative AI, helping Filipino workers learn to use AI tools in their jobs. It carries over to how I work with clients. I ask about the process before I talk about technology, I explain options in plain language, and I make sure the people who will use a system understand it.</p>
+  </div>
+</section>
+<section class="section section--joined wrap split" id="stack">
+  <h2 data-reveal>Technical stack</h2>
+  <dl class="stack">
+    <div data-reveal="row"><dt>Frontend</dt><dd><ul class="tech"><li><img src="assets/logos/html5.svg" alt="" width="24" height="24" loading="lazy"><span>HTML5</span></li><li><img src="assets/logos/css3.svg" alt="" width="24" height="24" loading="lazy"><span>CSS3</span></li><li><img src="assets/logos/javascript.svg" alt="" width="24" height="24" loading="lazy"><span>JavaScript</span></li><li><img src="assets/logos/react.svg" alt="" width="24" height="24" loading="lazy"><span>React.js</span></li><li><img src="assets/logos/react.svg" alt="" width="24" height="24" loading="lazy"><span>React Native</span></li><li><img src="assets/logos/bootstrap.svg" alt="" width="24" height="24" loading="lazy"><span>Bootstrap</span></li><li><img src="assets/logos/tailwindcss.svg" alt="" width="24" height="24" loading="lazy"><span>Tailwind CSS</span></li></ul></dd></div>
+    <div data-reveal="row"><dt>Backend</dt><dd><ul class="tech"><li><img src="assets/logos/php.svg" alt="" width="24" height="24" loading="lazy"><span>PHP</span></li><li><img src="assets/logos/laravel.svg" alt="" width="24" height="24" loading="lazy"><span>Laravel</span></li><li><img src="assets/logos/lumen.svg" alt="" width="24" height="24" loading="lazy"><span>Lumen</span></li><li><img src="assets/logos/codeigniter.svg" alt="" width="24" height="24" loading="lazy"><span>CodeIgniter</span></li><li><img src="assets/logos/nodejs.svg" alt="" width="24" height="24" loading="lazy"><span>Node.js</span></li><li><img src="assets/logos/java.svg" alt="" width="24" height="24" loading="lazy"><span>Java</span></li></ul></dd></div>
+    <div data-reveal="row"><dt>Database</dt><dd><ul class="tech"><li><img src="assets/logos/mysql.svg" alt="" width="24" height="24" loading="lazy"><span>MySQL</span></li><li><img src="assets/logos/postgresql.svg" alt="" width="24" height="24" loading="lazy"><span>PostgreSQL</span></li><li><img src="assets/logos/mongodb.svg" alt="" width="24" height="24" loading="lazy"><span>MongoDB</span></li></ul></dd></div>
+    <div data-reveal="row"><dt>Tools and integration</dt><dd><ul class="tech"><li><img src="assets/logos/git.svg" alt="" width="24" height="24" loading="lazy"><span>Git</span></li><li><img src="assets/logos/github.svg" alt="" width="24" height="24" loading="lazy"><span>GitHub</span></li><li><img src="assets/logos/postman.svg" alt="" width="24" height="24" loading="lazy"><span>Postman</span></li><li><span>REST APIs</span></li><li><span>Microservices</span></li><li><img src="assets/logos/vscode.svg" alt="" width="24" height="24" loading="lazy"><span>Visual Studio Code</span></li></ul></dd></div>
+    <div data-reveal="row"><dt>IoT and hardware</dt><dd><ul class="tech"><li><img src="assets/logos/arduino.svg" alt="" width="24" height="24" loading="lazy"><span>Arduino</span></li><li><span>Robotics</span></li><li><span>Computer repair and upgrade</span></li><li><span>Windows and Server 2016 setup</span></li></ul></dd></div>
+    <div data-reveal="row"><dt>Design</dt><dd><ul class="tech"><li><img src="assets/logos/figma.svg" alt="" width="24" height="24" loading="lazy"><span>Figma</span></li><li><img src="assets/logos/photoshop.svg" alt="" width="24" height="24" loading="lazy"><span>Photoshop</span></li><li><img src="assets/logos/canva.svg" alt="" width="24" height="24" loading="lazy"><span>Canva</span></li><li><span>Image and video editing</span></li></ul></dd></div>
+  </dl>
 </section>
 
-<div class="divider"></div>
-
-<!-- EDUCATION -->
-<section id="education" class="reveal">
-    <div class="sec-tag">05 / Education</div>
-    <h2 class="sec-title">Academic <span>Journey</span></h2>
-    <p class="sec-sub">The foundation of expertise built through years of formal education and continuous learning.</p>
-    <div class="timeline" id="eduTimeline">
-
-        <div class="tl-item">
-            <div class="tl-icon"><i class="fas fa-graduation-cap"></i></div>
-            <div class="tl-body">
-                <div class="tl-date">2020 – 2024</div>
-                <h3 class="tl-title">Bachelor of Science in Computer Science</h3>
-                <p class="tl-desc">Immaculada Concepcion College, Caloocan City</p>
-                <div class="tl-sec"><h4><i class="fas fa-trophy"></i> Academic Achievements</h4><ul><li>Graduated with Special Awards in Programming</li><li>Best Programmer of the Year 2024</li><li>Rank 3 in Research Competition</li><li>Best Embedded System Award — Lab Guard Pro System</li></ul></div>
-            </div>
+<section class="section band" id="experience">
+  <div class="wrap">
+  <div class="split">
+    <h2 data-reveal>Experience</h2>
+    <ol class="timeline">
+      <li data-reveal="row">
+        <p class="timeline__period">Present</p>
+        <div>
+          <h3>Information Technology Head</h3>
+          <p class="timeline__org">SLDM Colleges of Quezon City</p>
+          <p>Responsible for the school’s information technology, including its website and management system.</p>
         </div>
-
-        <!-- NEW: Trainer's Methodology -->
-        <div class="tl-item">
-            <div class="tl-icon"><i class="fas fa-chalkboard-teacher"></i></div>
-            <div class="tl-body">
-                <div class="tl-date">June 17, 2026</div>
-                <h3 class="tl-title">Trainer's Methodology Level 1</h3>
-                <p class="tl-desc">TESDA Certification Program · Certified Trainer and Assessor of Web Development NC III</p>
-                <div class="tl-sec"><h4><i class="fas fa-check-circle"></i> Key Competencies</h4><ul><li>Certified Trainer &amp; Assessor — Web Development NC III</li><li>Competency-Based Training Delivery</li><li>Trainee Assessment &amp; Evaluation Methods</li><li>Training Program Design &amp; Development</li><li>Contextual Learning &amp; Work-based Assessment</li></ul></div>
-            </div>
+      </li>
+      <li data-reveal="row">
+        <p class="timeline__period">2026</p>
+        <div>
+          <h3>Generative AI Trainer</h3>
+          <p class="timeline__org">Michigan English Assessment Inc.</p>
+          <p>Taught practical AI skills to help the Filipino workforce use AI tools at work.</p>
+          <details>
+            <summary>Responsibilities and skills<span class="sr-only"> as Generative AI Trainer</span></summary>
+            <ul><li>Designed and delivered a Generative AI curriculum aligned with industry standards</li><li>Trained learners on tools including ChatGPT, Gemini and Midjourney</li><li>Developed prompt engineering exercises and AI workflow demonstrations</li><li>Guided trainees in AI-assisted content creation and productivity</li><li>Assessed learner competencies in applying Generative AI</li><li>Developed the training modules used in the program</li></ul>
+            <p class="tech-line">Generative AI, Prompt Engineering, ChatGPT, AI Tools</p>
+          </details>
         </div>
-
-        <div class="tl-item">
-            <div class="tl-icon"><i class="fas fa-certificate"></i></div>
-            <div class="tl-body">
-                <div class="tl-date">2024</div>
-                <h3 class="tl-title">Computer System Servicing II</h3>
-                <p class="tl-desc">TESDA Certification Program</p>
-                <div class="tl-sec"><h4><i class="fas fa-trophy"></i> Skills Acquired</h4><ul><li>Computer Hardware Troubleshooting</li><li>Network Administration</li><li>Cable Management</li><li>Computer System Servicing</li></ul></div>
-            </div>
+      </li>
+      <li data-reveal="row">
+        <p class="timeline__period">2024 – Present</p>
+        <div>
+          <h3>Full Stack Web Developer</h3>
+          <p class="timeline__org">Accounting Software Consultants International Inc. (ASCII Solutions)</p>
+          <p>Developing and maintaining business websites and web applications, including the Business Resource Manager and the Human Resource Information System.</p>
+          <details>
+            <summary>Responsibilities and skills<span class="sr-only"> as Full Stack Web Developer</span></summary>
+            <ul><li>Design and implement responsive web applications using modern frameworks</li><li>Refactor and replicate features from legacy systems on updated platforms</li><li>Work with cross-functional teams to define, design and release new features</li><li>Optimize applications for speed and scalability</li><li>Implement security and data protection protocols</li><li>Migrated the legacy BRM system to Laravel and introduced automated testing</li></ul>
+            <p class="tech-line">Laravel, React.js, MySQL, JavaScript, Bootstrap, RESTful APIs</p>
+          </details>
         </div>
-
-        <div class="tl-item">
-            <div class="tl-icon"><i class="fas fa-laptop-code"></i></div>
-            <div class="tl-body">
-                <div class="tl-date">2016 – 2018</div>
-                <h3 class="tl-title">Senior High School — Tech-Voc ICT Strand</h3>
-                <p class="tl-desc">Immaculada Concepcion College, Balayan, Batangas</p>
-                <div class="tl-sec"><h4><i class="fas fa-trophy"></i> Key Focus Areas</h4><ul><li>Computer Programming Fundamentals</li><li>Web Development Basics</li><li>Computer System Servicing</li><li>Network Administration</li></ul></div>
-            </div>
+      </li>
+      <li data-reveal="row">
+        <p class="timeline__period">2022 – Present</p>
+        <div>
+          <h3>Freelance Full Stack Web Developer</h3>
+          <p class="timeline__org">Clients in the Philippines and abroad</p>
+          <p>Building websites and web applications for clients in different industries, from first requirements to deployment.</p>
+          <details>
+            <summary>Responsibilities and skills<span class="sr-only"> as Freelance Full Stack Web Developer</span></summary>
+            <ul><li>Consult with clients to determine project requirements and scope</li><li>Design and develop custom web applications based on client needs</li><li>Implement e-commerce solutions with payment gateway integration</li><li>Provide ongoing maintenance and support for deployed applications</li><li>Optimize websites for search engines and performance</li><li>Built more than 15 websites, including Eminence VA Solutions, Marj Laynesa Catering and ZZM Trading</li></ul>
+            <p class="tech-line">HTML/CSS, JavaScript, PHP, Laravel, React.js, Payment APIs, MySQL</p>
+          </details>
         </div>
-
+      </li>
+      <li data-reveal="row">
+        <p class="timeline__period">Dec 2025 – Feb 2026</p>
+        <div>
+          <h3>JDVP Trainer</h3>
+          <p class="timeline__org">SLDM Colleges of Quezon City</p>
+          <p>Delivered TESDA competency-based training in Computer Systems Servicing NC II and Web Development NC III under the Joint Delivery Voucher Program.</p>
+          <details>
+            <summary>Responsibilities and skills<span class="sr-only"> as JDVP Trainer</span></summary>
+            <ul><li>Delivered competency-based training for Computer Systems Servicing NC II</li><li>Facilitated the Web Development NC III curriculum aligned with TESDA standards</li><li>Assessed trainees and prepared them for national certification exams</li><li>Developed lesson plans, training materials and assessment tools</li><li>Guided students through hands-on lab activities and real web projects</li></ul>
+            <p class="tech-line">HTML/CSS/JS, PHP, Computer Hardware, TESDA CBC, Network Administration</p>
+          </details>
+        </div>
+      </li>
+      <li data-reveal="row">
+        <p class="timeline__period">2025</p>
+        <div>
+          <h3>Part-time IT Instructor</h3>
+          <p class="timeline__org">Bestlink College of the Philippines</p>
+          <p>Taught web development and gave technical support to students and faculty members.</p>
+          <details>
+            <summary>Responsibilities and skills<span class="sr-only"> as Part-time IT Instructor</span></summary>
+            <ul><li>Taught web development concepts and best practices</li><li>Trained students on web development tools and frameworks</li><li>Designed and developed responsive, user-friendly websites</li><li>Introduced new technologies and tools to students</li><li>Helped students build responsive websites from scratch</li></ul>
+            <p class="tech-line">HTML/CSS, JavaScript, PHP</p>
+          </details>
+        </div>
+      </li>
+      <li data-reveal="row">
+        <p class="timeline__period">Oct – Dec 2024</p>
+        <div>
+          <h3>Web Developer and IoT Integration Specialist</h3>
+          <p class="timeline__org">NTEK System</p>
+          <p>Developed web applications with IoT integration for library management.</p>
+          <details>
+            <summary>Responsibilities and skills<span class="sr-only"> as Web Developer and IoT Integration Specialist</span></summary>
+            <ul><li>Integrated an IoT-based library system with a web application interface</li><li>Developed real-time dashboards for system monitoring and book tracking</li><li>Created API endpoints for communication between hardware and software</li><li>Implemented user authentication and authorization</li><li>Provided technical documentation and user training</li></ul>
+            <p class="tech-line">PHP, JavaScript, Arduino, API Integration, WebSockets, MySQL</p>
+          </details>
+        </div>
+      </li>
+      <li data-reveal="row">
+        <p class="timeline__period">2023 – 2024</p>
+        <div>
+          <h3>Computer Technician Helper</h3>
+          <p class="timeline__org">Home service</p>
+          <p>Computer and laptop repair, upgrades and operating system setup.</p>
+        </div>
+      </li>
+      <li data-reveal="row">
+        <p class="timeline__period">Internship</p>
+        <div>
+          <h3>Management Information System Staff</h3>
+          <p class="timeline__org">Immaculada Concepcion College</p>
+          <p>Completed a 300-hour internship with the school’s MIS office.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+  <div class="split split--next">
+    <h2 data-reveal>Education and training</h2>
+    <ol class="timeline">
+      <li data-reveal="row">
+        <p class="timeline__period">2020 – 2024</p>
+        <div>
+          <h3>Bachelor of Science in Computer Science</h3>
+          <p class="timeline__org">Immaculada Concepcion College, Caloocan City</p>
+          <p>Graduated with special awards in programming, including Programmer of the Year 2024 and Best Embedded System for Lab Guard Pro.</p>
+        </div>
+      </li>
+      <li data-reveal="row">
+        <p class="timeline__period">June 2026</p>
+        <div>
+          <h3>Trainer’s Methodology Level I</h3>
+          <p class="timeline__org">TESDA, Certified Trainer and Assessor of Web Development NC III</p>
+          <p>Competency-based training delivery, trainee assessment and evaluation, training program design, contextual learning and work-based assessment.</p>
+        </div>
+      </li>
+      <li data-reveal="row">
+        <p class="timeline__period">2024</p>
+        <div>
+          <h3>Computer Systems Servicing NC II</h3>
+          <p class="timeline__org">TESDA certification program</p>
+          <p>Computer hardware troubleshooting, network administration, cable management and computer system servicing.</p>
+        </div>
+      </li>
+      <li data-reveal="row">
+        <p class="timeline__period">2016 – 2018</p>
+        <div>
+          <h3>Senior High School, Tech-Voc ICT Strand</h3>
+          <p class="timeline__org">Immaculada Concepcion College, Balayan, Batangas</p>
+          <p>Programming fundamentals, web development basics, computer system servicing and network administration.</p>
+        </div>
+      </li>
+    </ol>
+  </div>
+  <div class="credential-grid">
+    <div>
+      <h3 data-reveal>Certifications</h3>
+      <ul class="credentials">
+        <li data-reveal="row"><p><strong>Trainer’s Methodology Level I</strong><br>TESDA</p><span>June 2026</span></li>
+        <li data-reveal="row"><p><strong>Web Development NC III</strong><br>TESDA</p><span>March 2026</span></li>
+        <li data-reveal="row"><p><strong>Querying Fundamentals with MySQL</strong><br>Data Analytics Philippines</p><span>Oct 2024</span></li>
+        <li data-reveal="row"><p><strong>Introduction to Radio Access Network</strong><br>USAID and Asia Open RAN Academy webinar</p><span>Sept 2024</span></li>
+        <li data-reveal="row"><p><strong>Computer Programmer Assistant, Level II</strong><br>Royal Institution, Singapore</p><span>July 2024</span></li>
+        <li data-reveal="row"><p><strong>Member, Royal Institute of Information Technology</strong><br>Royal Institution, Singapore</p><span>July 2024</span></li>
+        <li data-reveal="row"><p><strong>Computer Systems Servicing NC II</strong><br>TESDA</p><span>May 2024</span></li>
+        <li data-reveal="row"><p><strong>Canva Beyond Basics</strong><br>Department of Information and Communications Technology (DICT)</p><span>June 2023</span></li>
+      </ul>
     </div>
+    <div>
+      <h3 data-reveal>Awards</h3>
+      <ul class="credentials">
+        <li data-reveal="row"><p><strong>Programmer of the Year, Batch 2024</strong><br>Immaculada Concepcion College. Recognized for programming skill, problem-solving and contributions to software projects.</p><span>July 2024</span></li>
+        <li data-reveal="row"><p><strong>Best Project Presentation</strong><br>1st SIMP-AAG-ICC Multidisciplinary Research Festival, for the ZZM Online Ordering and Management System.</p><span>June 2024</span></li>
+        <li data-reveal="row"><p><strong>Rank 2, Best in Research</strong><br>Immaculada Concepcion College</p><span>June 2024</span></li>
+        <li data-reveal="row"><p><strong>IoT and Embedded System Champion</strong><br>Technology Innovation Competition, for developing Lab Guard Pro.</p><span>Jan 2024</span></li>
+        <li data-reveal="row"><p><strong>Best in Web Application Development</strong><br>Tech Innovation Awards, for the web application of Lab Guard Pro.</p><span>Jan 2024</span></li>
+        <li data-reveal="row"><p><strong>Best in IoT and Robotics Hardware</strong><br>IoT Innovation Challenge, for the hardware design and sensor integration of Lab Guard Pro.</p><span>Jan 2024</span></li>
+      </ul>
+    </div>
+  </div>
+  </div>
 </section>
 
-<div class="divider"></div>
-
-<!-- EXPERIENCE -->
-<section id="experience" class="reveal">
-    <div class="sec-tag">06 / Experience</div>
-    <h2 class="sec-title">Work <span>Experience</span></h2>
-    <p class="sec-sub">Real-world experience across companies, institutions, and global freelance clients.</p>
-    <div class="timeline" id="expTimeline">
-
-        <!-- NEW: Generative AI Trainer -->
-        <div class="tl-item">
-            <div class="tl-icon"><i class="fas fa-robot"></i></div>
-            <div class="tl-body">
-                <div class="tl-date">2026 – Current</div>
-                <h3 class="tl-title">Generative AI Trainer</h3>
-                <span class="tl-company">TESDA · National Capital Region</span>
-                <p class="tl-desc">Pioneering Generative AI literacy programs for TESDA, equipping the Filipino workforce with cutting-edge AI skills for the modern digital economy.</p>
-                <div class="tl-sec"><h4><i class="fas fa-tasks"></i> Key Responsibilities</h4><ul><li>Design and deliver Generative AI curriculum aligned with industry standards</li><li>Train learners on AI tools including ChatGPT, Gemini, Midjourney, and others</li><li>Develop practical prompt engineering exercises and AI workflow demonstrations</li><li>Guide trainees in AI-assisted content creation and productivity workflows</li><li>Assess learner competencies in Generative AI application</li></ul></div>
-                <div class="tl-tags"><span class="tech-tag">Generative AI</span><span class="tech-tag">Prompt Engineering</span><span class="tech-tag">ChatGPT</span><span class="tech-tag">AI Tools</span><span class="tech-tag">TESDA</span></div>
-                <div class="tl-sec" style="margin-top:14px;"><h4><i class="fas fa-trophy"></i> Key Achievements</h4><ul><li>Pioneered AI literacy programs for TESDA trainees nationwide</li><li>Developed comprehensive Generative AI training modules</li><li>Empowering the next generation of AI-literate Filipino professionals</li></ul></div>
-            </div>
-        </div>
-
-        <div class="tl-item">
-            <div class="tl-icon"><i class="fas fa-laptop-code"></i></div>
-            <div class="tl-body">
-                <div class="tl-date">2024 – Current</div>
-                <h3 class="tl-title">Full Stack Web Developer</h3>
-                <span class="tl-company">ASCII Solutions</span>
-                <p class="tl-desc">Developing and maintaining professional business websites and web applications with a focus on scalability and user experience.</p>
-                <div class="tl-sec"><h4><i class="fas fa-tasks"></i> Key Responsibilities</h4><ul><li>Design and implement responsive web applications using modern frameworks</li><li>Refactor and replicate features from legacy systems to updated platforms</li><li>Collaborate with cross-functional teams to define, design, and ship new features</li><li>Optimize applications for maximum speed and scalability</li><li>Implement security and data protection protocols</li></ul></div>
-                <div class="tl-tags"><span class="tech-tag">Laravel</span><span class="tech-tag">React.js</span><span class="tech-tag">MySQL</span><span class="tech-tag">JavaScript</span><span class="tech-tag">Bootstrap</span><span class="tech-tag">RESTful APIs</span></div>
-                <div class="tl-sec" style="margin-top:14px;"><h4><i class="fas fa-trophy"></i> Key Achievements</h4><ul><li>Successfully migrated legacy BRM system to modern Laravel framework</li><li>Improved system performance by 40% through code optimization</li><li>Implemented automated testing reducing bugs in production by 60%</li></ul></div>
-            </div>
-        </div>
-
-        <div class="tl-item">
-            <div class="tl-icon"><i class="fas fa-chalkboard-teacher"></i></div>
-            <div class="tl-body">
-                <div class="tl-date">DEC 2025 – FEB 2026</div>
-                <h3 class="tl-title">JDVP Trainer</h3>
-                <span class="tl-company">SLDM Colleges of Quezon City · Quezon City</span>
-                <p class="tl-desc">Serving as an accredited TESDA trainer delivering nationally certified competency-based training in Computer System Servicing NC II and Web Development NC III for aspiring IT professionals.</p>
-                <div class="tl-sec"><h4><i class="fas fa-tasks"></i> Key Responsibilities</h4><ul><li>Deliver competency-based training for Computer System Servicing NC II</li><li>Facilitate Web Development NC III curriculum aligned with TESDA standards</li><li>Assess trainees and ensure readiness for national certification exams</li><li>Develop lesson plans, training materials, and assessment tools</li><li>Guide students through hands-on lab activities and real-world web projects</li></ul></div>
-                <div class="tl-tags"><span class="tech-tag">HTML/CSS/JS</span><span class="tech-tag">PHP</span><span class="tech-tag">Computer Hardware</span><span class="tech-tag">TESDA CBC</span><span class="tech-tag">Network Admin</span></div>
-                <div class="tl-sec" style="margin-top:14px;"><h4><i class="fas fa-trophy"></i> Key Achievements</h4><ul><li>Successfully prepared trainees for TESDA NC II &amp; NC III certification assessments</li><li>Developed hands-on project-based training modules for web development</li><li>High trainee pass rate in national competency assessments</li></ul></div>
-            </div>
-        </div>
-
-        <div class="tl-item">
-            <div class="tl-icon"><i class="fas fa-university"></i></div>
-            <div class="tl-body">
-                <div class="tl-date">2025</div>
-                <h3 class="tl-title">Part-Time IT Instructor</h3>
-                <span class="tl-company">Bestlink College of the Philippines</span>
-                <p class="tl-desc">Providing Web Development instruction and technical support to students and faculty members.</p>
-                <div class="tl-sec"><h4><i class="fas fa-tasks"></i> Key Responsibilities</h4><ul><li>Provide technical support to students and faculty members</li><li>Teach web development concepts and best practices</li><li>Train students on web development tools and frameworks</li><li>Design and develop responsive and user-friendly websites</li><li>Introduce new technologies and tools to students</li></ul></div>
-                <div class="tl-tags"><span class="tech-tag">HTML/CSS</span><span class="tech-tag">JavaScript</span><span class="tech-tag">PHP</span></div>
-                <div class="tl-sec" style="margin-top:14px;"><h4><i class="fas fa-trophy"></i> Key Achievements</h4><ul><li>Students improved their web development skills by 50%</li><li>Students able to create responsive and user-friendly websites from scratch</li></ul></div>
-            </div>
-        </div>
-
-        <div class="tl-item">
-            <div class="tl-icon"><i class="fas fa-microchip"></i></div>
-            <div class="tl-body">
-                <div class="tl-date">2024</div>
-                <h3 class="tl-title">Web Developer & IoT Integration Specialist</h3>
-                <span class="tl-company">NTEK SYSTEM</span>
-                <p class="tl-desc">Developed web applications with IoT integration for innovative library management systems.</p>
-                <div class="tl-sec"><h4><i class="fas fa-tasks"></i> Key Responsibilities</h4><ul><li>Integrated IoT-based library system with web application interface</li><li>Developed real-time data visualization dashboards for system monitoring</li><li>Created API endpoints for communication between hardware and software components</li><li>Implemented user authentication and authorization systems</li><li>Provided technical documentation and user training</li></ul></div>
-                <div class="tl-tags"><span class="tech-tag">PHP</span><span class="tech-tag">JavaScript</span><span class="tech-tag">Arduino</span><span class="tech-tag">API Integration</span><span class="tech-tag">WebSockets</span><span class="tech-tag">MySQL</span></div>
-                <div class="tl-sec" style="margin-top:14px;"><h4><i class="fas fa-trophy"></i> Key Achievements</h4><ul><li>Integrated IoT sensors reducing manual processes by 75%</li><li>Real-time book tracking improved inventory accuracy by 90%</li><li>Responsive dashboard accessible from any device</li></ul></div>
-            </div>
-        </div>
-
-        <div class="tl-item">
-            <div class="tl-icon"><i class="fas fa-globe"></i></div>
-            <div class="tl-body">
-                <div class="tl-date">2022 – Current</div>
-                <h3 class="tl-title">Freelance Full Stack Developer</h3>
-                <span class="tl-company">Global Clients</span>
-                <p class="tl-desc">Delivered high-quality web solutions to clients worldwide across various industries.</p>
-                <div class="tl-sec"><h4><i class="fas fa-tasks"></i> Key Responsibilities</h4><ul><li>Consulted with clients to determine project requirements and scope</li><li>Designed and developed custom web applications based on client needs</li><li>Implemented e-commerce solutions with payment gateway integration</li><li>Provided ongoing maintenance and support for deployed applications</li><li>Optimized websites for search engines and performance</li></ul></div>
-                <div class="tl-tags"><span class="tech-tag">HTML/CSS</span><span class="tech-tag">JavaScript</span><span class="tech-tag">PHP</span><span class="tech-tag">Laravel</span><span class="tech-tag">React</span><span class="tech-tag">Payment APIs</span><span class="tech-tag">MySQL</span></div>
-                <div class="tl-sec" style="margin-top:14px;"><h4><i class="fas fa-trophy"></i> Key Achievements</h4><ul><li>Developed 15+ websites for clients across Philippines and abroad</li><li>Increased client conversion rates by an average of 35% through UX improvements</li><li>Maintained 100% client satisfaction with all delivered projects</li><li>Built Eminence VA Solutions, Ognimohub, Marj Laynesa Catering, and ZZM Trading</li></ul></div>
-            </div>
-        </div>
-
-    </div>
-    <div class="resume-wrap">
-        <a href="https://drive.google.com/uc?export=download&id=1dBRTabn5uhZzhvV0WYDm4ScqcINi-Iqq" download="JB_Oyanib_Resume_New.pdf" class="resume-btn">
-            <i class="fas fa-download"></i> Download Full Resume
-        </a>
-    </div>
+<section class="section contact wrap" id="contact">
+  <div class="contact__main" data-reveal="group">
+    <h2>Have a project or business challenge in mind?</h2>
+    <p class="lead">Let’s discuss how a practical digital solution can help your business move forward.</p>
+    <p>I’m available for freelance work and full-time opportunities, whether you need a landing page, a full web application or AI training for your team. A short description of what you want to improve is enough to start.</p>
+    <p class="actions">
+      <a class="button" href="mailto:devJboyanib@gmail.com?subject=Project%20inquiry">Email me about a project</a>
+      <button class="button button--quiet" type="button" data-copy="devJboyanib@gmail.com" hidden>Copy email address</button>
+    </p>
+    <p class="sr-only" role="status" data-copy-status></p>
+  </div>
+  <dl class="facts contact__list">
+    <div data-reveal="row"><dt>Email</dt><dd><a href="mailto:devJboyanib@gmail.com?subject=Project%20inquiry">devJboyanib@gmail.com</a></dd></div>
+    <div data-reveal="row"><dt>Phone</dt><dd><a href="tel:+639562861124">0956 286 1124</a></dd></div>
+    <div data-reveal="row"><dt>WhatsApp</dt><dd><a class="link" href="https://wa.me/639513324573" target="_blank" rel="noopener">0951 332 4573<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg><span class="sr-only"> (opens in a new tab)</span></a></dd></div>
+    <div data-reveal="row"><dt>Location</dt><dd>Caloocan City, Metro Manila, Philippines</dd></div>
+    <div data-reveal="row"><dt>Profiles</dt><dd class="inline-links"><a class="link" href="https://github.com/Jbpalmera" target="_blank" rel="noopener">GitHub<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg><span class="sr-only"> (opens in a new tab)</span></a><a class="link" href="https://www.linkedin.com/in/jay-boy-oyanib-09b304320" target="_blank" rel="noopener">LinkedIn<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg><span class="sr-only"> (opens in a new tab)</span></a><a class="link" href="https://www.facebook.com/JBOYANIB" target="_blank" rel="noopener">Facebook<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg><span class="sr-only"> (opens in a new tab)</span></a><a class="link" href="https://www.instagram.com/jboyanib_15/?hl=en" target="_blank" rel="noopener">Instagram<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg><span class="sr-only"> (opens in a new tab)</span></a><a class="link" href="https://www.tiktok.com/@dev_jb_oyanib" target="_blank" rel="noopener">TikTok<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg><span class="sr-only"> (opens in a new tab)</span></a></dd></div>
+    <div data-reveal="row"><dt>Resume</dt><dd><a class="link" href="assets/resume/Jb-Oyanib-Resume.pdf" download>Download PDF</a></dd></div>
+  </dl>
 </section>
-
-<div class="divider"></div>
-
-<!-- CONTACT -->
-<section id="contact" class="reveal">
-    <div class="sec-tag">07 / Contact</div>
-    <h2 class="sec-title">Let's Build <span>Together</span></h2>
-    <p class="sec-sub">Have a project in mind? Let's make something amazing.</p>
-    <div class="contact-grid">
-        <div class="contact-items">
-            <div class="contact-item">
-                <div class="ci-icon"><i class="fas fa-phone"></i></div>
-                <div class="ci-content"><h3>Phone / Whatsapp</h3><a href="tel:+639513324573">+63 951 332 4573</a></div>
-            </div>
-            <div class="contact-item">
-                <div class="ci-icon"><i class="fas fa-envelope"></i></div>
-                <div class="ci-content"><h3>Email</h3><a href="mailto:devJboyanib@gmail.com">devJboyanib@gmail.com</a></div>
-            </div>
-            <div class="contact-item">
-                <div class="ci-icon"><i class="fas fa-map-marker-alt"></i></div>
-                <div class="ci-content"><h3>Location</h3><p>Caloocan City, Metro Manila, Philippines</p></div>
-            </div>
-            <div class="contact-item">
-                <div class="ci-icon"><i class="fas fa-share-alt"></i></div>
-                <div class="ci-content">
-                    <h3>Social Media</h3>
-                    <div class="socials">
-                        <a href="https://www.tiktok.com/@dev_jb_oyanib" target="_blank" class="social-btn" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
-                        <a href="https://www.facebook.com/JBOYANIB" target="_blank" class="social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-                        <a href="https://www.instagram.com/jboyanib_15/?hl=en" target="_blank" class="social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                        <a href="https://github.com/Jbpalmera" target="_blank" class="social-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                        <a href="https://www.linkedin.com/in/jay-boy-oyanib-09b304320" target="_blank" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="contact-cta">
-            <h3>Ready to start your <span>next project?</span></h3>
-            <p>I'm currently available for freelance work and full-time opportunities. Whether you need a landing page, a full web application, or AI training for your team — let's talk and make it happen.</p>
-            <div class="cta-btns">
-                <a href="mailto:devJboyanib@gmail.com" class="btn-primary"><i class="fas fa-paper-plane"></i>Send a Message</a>
-                <a href="https://drive.google.com/uc?export=download&confirm=t&id=1dBRTabn5uhZzhvV0WYDm4ScqcINi-Iqq" class="btn-outline"><i class="fas fa-download"></i>My Resume</a>
-            </div>
-            <div class="avail-row">
-                <div class="avail-dot"></div>
-                <div>
-                    <div class="avail-text">Currently available for new projects</div>
-                    <div class="location-text">📍 Based in Caloocan City — open to remote opportunities worldwide</div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-    <p>&copy; <span id="year"></span> <span>Dev JB</span> · Jb Palmera Oyanib. All rights reserved.</p>
-    <p style="margin-top:6px;font-size:0.75rem;">Full Stack Developer · TESDA Certified Trainer · Generative AI Trainer · Caloocan City, Philippines</p>
+</main>
+<footer class="site-footer">
+  <div class="wrap site-footer__row">
+    <p>© 2026 Jay Boy P. Oyanib</p>
+    <ul>
+      <li><a href="mailto:devJboyanib@gmail.com?subject=Project%20inquiry">Email</a></li>
+      <li><a href="https://github.com/Jbpalmera" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/jay-boy-oyanib-09b304320" target="_blank" rel="noopener">LinkedIn</a></li>
+    </ul>
+  </div>
+  <a class="to-top" href="#main" aria-label="Back to top"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4"/></svg></a>
 </footer>
-
-<button id="backToTop" title="Go to top"><i class="fas fa-arrow-up"></i></button>
-
-<script>
-/* ── PRELOADER ── */
-(function(){
-    const fill = document.getElementById('plFill');
-    const pct  = document.getElementById('plPct');
-    const pl   = document.getElementById('preloader');
-    let p = 0;
-    const iv = setInterval(() => {
-        p += Math.random() * 16 + 4;
-        if (p >= 100) {
-            p = 100;
-            clearInterval(iv);
-            fill.style.width = '100%';
-            pct.textContent  = '100%';
-            setTimeout(() => {
-                pl.classList.add('exit');
-                setTimeout(() => {
-                    pl.remove();
-                    document.body.classList.remove('loading');
-                }, 900);
-            }, 350);
-        } else {
-            fill.style.width = p + '%';
-            pct.textContent  = Math.floor(p) + '%';
-        }
-    }, 85);
-})();
-
-/* ── CURSOR ── */
-(function(){
-    const dot  = document.getElementById('cDot');
-    const ring = document.getElementById('cRing');
-    if (!dot || window.innerWidth <= 768) return;
-    let mx=0,my=0,rx=0,ry=0;
-    document.addEventListener('mousemove', e => {
-        mx = e.clientX; my = e.clientY;
-        dot.style.left = mx+'px'; dot.style.top = my+'px';
-    });
-    const lerp=(a,b,t)=>a+(b-a)*t;
-    (function loop(){
-        rx=lerp(rx,mx,0.13); ry=lerp(ry,my,0.13);
-        ring.style.left=rx+'px'; ring.style.top=ry+'px';
-        requestAnimationFrame(loop);
-    })();
-    document.querySelectorAll('a,button,.skill,.project-card,.award-card,.about-card,.social-btn,#backToTop').forEach(el=>{
-        el.addEventListener('mouseenter',()=>ring.classList.add('hovered'));
-        el.addEventListener('mouseleave',()=>ring.classList.remove('hovered'));
-    });
-    document.addEventListener('mousedown',()=>ring.classList.add('clicked'));
-    document.addEventListener('mouseup',()=>ring.classList.remove('clicked'));
-})();
-
-/* ── NAV SCROLL & BACK TO TOP ── */
-const navbar = document.getElementById('navbar');
-const btt    = document.getElementById('backToTop');
-window.addEventListener('scroll', () => {
-    navbar.classList.toggle('scrolled', window.scrollY > 40);
-    btt.style.display = window.scrollY > 300 ? 'block' : 'none';
-}, {passive:true});
-btt.addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
-
-/* ── HAMBURGER ── */
-const toggle = document.getElementById('navToggle');
-const menu   = document.getElementById('navMenu');
-toggle.addEventListener('click', () => {
-    const open = menu.classList.toggle('open');
-    const sp = toggle.querySelectorAll('span');
-    if (open) {
-        sp[0].style.transform='rotate(45deg) translate(5px,5px)';
-        sp[1].style.opacity='0';
-        sp[2].style.transform='rotate(-45deg) translate(5px,-5px)';
-    } else {
-        sp.forEach(s=>{s.style.transform='none';s.style.opacity='1';});
-    }
-});
-document.querySelectorAll('.nav-link').forEach(l=>l.addEventListener('click',()=>{
-    menu.classList.remove('open');
-    toggle.querySelectorAll('span').forEach(s=>{s.style.transform='none';s.style.opacity='1';});
-}));
-
-/* ── ACTIVE NAV ── */
-const secs = document.querySelectorAll('section[id]');
-const navL = document.querySelectorAll('nav ul li a.nav-link');
-window.addEventListener('scroll', () => {
-    let cur = '';
-    secs.forEach(s=>{ if(window.scrollY >= s.offsetTop-160) cur=s.id; });
-    navL.forEach(l=>{ l.classList.toggle('active', l.getAttribute('href')==='#'+cur); });
-}, {passive:true});
-
-/* ── TYPEWRITER ── */
-const phrases = ['Full Stack Developer','TESDA Certified Trainer','Generative AI Trainer','UI/UX Designer','IoT Developer','Freelance Web Expert'];
-let pi=0,ci=0,del=false;
-const twEl = document.getElementById('tw');
-function typeLoop(){
-    const w=phrases[pi];
-    if(del){
-        twEl.textContent=w.substring(0,ci--);
-        if(ci<0){del=false;pi=(pi+1)%phrases.length;setTimeout(typeLoop,500);return;}
-        setTimeout(typeLoop,55);
-    } else {
-        twEl.textContent=w.substring(0,ci++);
-        if(ci>w.length){del=true;setTimeout(typeLoop,1900);return;}
-        setTimeout(typeLoop,90);
-    }
-}
-setTimeout(typeLoop, 2200);
-
-/* ── SCROLL REVEAL ── */
-const revObs = new IntersectionObserver(entries=>{
-    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
-},{threshold:0.07});
-document.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));
-
-/* ── COUNTERS ── */
-const cntObs = new IntersectionObserver(entries=>{
-    entries.forEach(e=>{
-        if(e.isIntersecting && !e.target.dataset.counted){
-            e.target.dataset.counted='1';
-            const target  = parseInt(e.target.dataset.target);
-            const suffix  = e.target.dataset.suffix||'';
-            let cur=0, step=target/60;
-            const t=setInterval(()=>{
-                cur+=step;
-                if(cur>=target){e.target.textContent=target+suffix;clearInterval(t);}
-                else{e.target.textContent=Math.floor(cur)+suffix;}
-            },22);
-        }
-    });
-},{threshold:0.5});
-document.querySelectorAll('[data-target]').forEach(el=>cntObs.observe(el));
-
-/* ── SKILLS FILTER ── */
-function filterSkills(cat,btn){
-    document.querySelectorAll('.skill').forEach(s=>{
-        s.style.display=(cat==='all'||s.classList.contains(cat))?'flex':'none';
-    });
-    if(btn){
-        btn.closest('.frow').querySelectorAll('.fb').forEach(b=>b.classList.remove('active'));
-        btn.classList.add('active');
-    }
-}
-
-/* ── AWARDS FILTER ── */
-function filterAwards(cat,btn){
-    document.querySelectorAll('.award-card').forEach(c=>{
-        c.style.display=(cat==='all'||c.dataset.category===cat)?'flex':'none';
-    });
-    if(btn){
-        btn.closest('.frow').querySelectorAll('.fb').forEach(b=>b.classList.remove('active'));
-        btn.classList.add('active');
-    }
-}
-
-/* ── PROJECTS FILTER ── */
-document.querySelectorAll('.proj-grid + div .fb, .frow .fb[data-filter]').forEach(btn=>{
-    btn.addEventListener('click',()=>{
-        document.querySelectorAll('.frow .fb[data-filter]').forEach(b=>b.classList.remove('active'));
-        btn.classList.add('active');
-        const f=btn.dataset.filter;
-        document.querySelectorAll('.project-card').forEach(card=>{
-            const cats=card.dataset.category?card.dataset.category.split(','):[];
-            card.style.display=(f==='all'||cats.includes(f))?'flex':'none';
-        });
-    });
-});
-/* initialise project filter buttons */
-document.querySelectorAll('.fb[data-filter]').forEach(btn=>{
-    btn.addEventListener('click',()=>{
-        btn.closest('.frow').querySelectorAll('.fb').forEach(b=>b.classList.remove('active'));
-        btn.classList.add('active');
-        const f=btn.dataset.filter;
-        document.querySelectorAll('.project-card').forEach(card=>{
-            const cats=card.dataset.category?card.dataset.category.split(','):[];
-            card.style.display=(f==='all'||cats.includes(f))?'flex':'none';
-        });
-    });
-});
-
-/* ── 3D TILT ── */
-function initTilt(){
-    document.querySelectorAll('.project-card,.award-card').forEach(card=>{
-        card.addEventListener('mousemove',e=>{
-            const r=card.getBoundingClientRect();
-            const x=((e.clientX-r.left)/r.width-0.5)*13;
-            const y=((e.clientY-r.top)/r.height-0.5)*-13;
-            card.style.transition='none';
-            card.style.transform=`perspective(900px) rotateX(${y}deg) rotateY(${x}deg)`;
-        });
-        card.addEventListener('mouseleave',()=>{
-            card.style.transition='transform 0.6s cubic-bezier(0.23,1,0.32,1),border-color 0.4s,box-shadow 0.4s';
-            card.style.transform='perspective(900px) rotateX(0) rotateY(0)';
-        });
-    });
-}
-initTilt();
-
-/* ── SKILL BARS ── */
-const barObs=new IntersectionObserver(entries=>{
-    entries.forEach(e=>{
-        if(e.isIntersecting){
-            e.target.querySelectorAll('.skill-bar').forEach(b=>{
-                const lv=getComputedStyle(b).getPropertyValue('--level').trim()||'80%';
-                b.style.width=lv;
-            });
-            barObs.unobserve(e.target);
-        }
-    });
-},{threshold:0.25});
-document.querySelectorAll('.skills-grid').forEach(g=>barObs.observe(g));
-
-/* ── TIMELINE DRAW ── */
-const tlObs=new IntersectionObserver(entries=>{
-    entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('drawn'); });
-},{threshold:0.08});
-document.querySelectorAll('.timeline').forEach(tl=>tlObs.observe(tl));
-
-/* ── PARALLAX HERO ── */
-const heroBg=document.getElementById('heroBg');
-window.addEventListener('scroll',()=>{
-    if(heroBg) heroBg.style.transform=`translateY(${window.scrollY*0.33}px)`;
-},{passive:true});
-
-/* ── MAGNETIC BUTTONS ── */
-document.querySelectorAll('.btn-primary,.btn-outline,.resume-btn,.nav-cta').forEach(btn=>{
-    btn.addEventListener('mousemove',e=>{
-        const r=btn.getBoundingClientRect();
-        const dx=e.clientX-(r.left+r.width/2);
-        const dy=e.clientY-(r.top+r.height/2);
-        btn.style.transform=`translateY(-3px) translate(${dx*0.18}px,${dy*0.18}px)`;
-    });
-    btn.addEventListener('mouseleave',()=>{ btn.style.transform=''; });
-});
-
-/* ── YEAR ── */
-document.getElementById('year').textContent=new Date().getFullYear();
-</script>
 </body>
 </html>

@@ -1,0 +1,12 @@
+{
+  "name": "jb-oyanib-portfolio",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Portfolio of Jay Boy P. Oyanib, full stack web developer",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node serve.mjs"
+  },
+  "engines": { "node": ">=18" }
+}
