@@ -82,7 +82,7 @@ export function riseWords(text, mark) {
 }
 
 /** Full HTML document. `root` is the relative path back to the site root. */
-export function page({ root, pathName, title, description, body, image = 'assets/og-image.jpg', home = false, noindex = false, jsonLd }) {
+export function page({ root, pathName, title, description, body, image = 'assets/og-image.jpg', imageAlt = `${site.name}, ${site.role}`, home = false, noindex = false, jsonLd }) {
   const url = site.url + pathName;
   const top = home ? '' : root || './';
   return `<!DOCTYPE html>
@@ -104,6 +104,7 @@ ${noindex ? '' : `<link rel="canonical" href="${url}">\n`}<meta property="og:typ
 <meta property="og:image" content="${site.url}${image}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${esc(imageAlt)}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="${root}assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="${root}assets/favicon-32.png" sizes="32x32" type="image/png">

@@ -37,7 +37,9 @@ Do not edit `index.html` or anything in `projects/` by hand. The build overwrite
    `name.webp` (1600px wide), `name-800.webp` and `name-320.webp`.
    Portrait (mobile) screenshots only need `name.webp` (780px) and `name-320.webp`.
 2. Add an entry to `src/projects.mjs`. The order of the list is the order on the page. `summary` is the one line on the home page card and `cover` is its image.
-3. Run `npm run build`.
+3. Optional: add `assets/share/<slug>.jpg` (1200 x 630) as the link preview image.
+   Without it, the project uses `assets/og-image.jpg`.
+4. Run `npm run build`.
 
 Use sample data or blur names before capturing internal screens.
 

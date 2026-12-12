@@ -1,4 +1,5 @@
 // Case study page. One per entry in projects.mjs.
+import fs from 'node:fs';
 import { site } from './site.mjs';
 import { projects } from './projects.mjs';
 import { arrow, esc, external, imageInfo, page, picture, techLogos } from './components.mjs';
@@ -63,6 +64,12 @@ const block = (title, html) => `    <section class="case__block" data-reveal="ro
       <div class="prose">${html}</div>
     </section>`;
 
+/** Link preview for Messenger, Facebook and others. Without its own file a project uses the site's. */
+const shareImage = (p) => {
+  const image = `assets/share/${p.slug}.jpg`;
+  return fs.existsSync(new URL(`../${image}`, import.meta.url)) ? { image, imageAlt: `${p.title}, a project by ${site.name}` } : {};
+};
+
 export function projectPage(p) {
   const next = projects[(projects.indexOf(p) + 1) % projects.length];
   const pathName = `projects/${p.slug}/`;
@@ -120,6 +127,7 @@ ${[
     pathName,
     title: `${p.title} | ${site.name}`,
     description: p.short,
+    ...shareImage(p),
     body,
     jsonLd: {
       '@context': 'https://schema.org',
